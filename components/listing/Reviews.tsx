@@ -11,7 +11,7 @@ export function Reviews({ dict }: { dict: Dictionary }) {
           <div className="text-[0.85rem] text-ink-soft">{reviews.count}</div>
         </div>
       </div>
-      <p className="mb-[22px] text-[0.8rem] text-ink-soft">{reviews.note}</p>
+
       <div className="grid grid-cols-3 gap-4 max-[980px]:grid-cols-1">
         {reviews.items.map((r) => (
           <div key={r.name} className="rounded-md border border-line bg-card p-5">
@@ -27,9 +27,6 @@ export function Reviews({ dict }: { dict: Dictionary }) {
                   {r.stars} · {r.date}
                 </div>
               </div>
-              <span className="ml-auto rounded-md bg-sand-soft px-2 py-[3px] text-[0.6rem] font-extrabold tracking-[0.06em] text-ink-soft uppercase">
-                {r.tag}
-              </span>
             </div>
             <p className="text-[0.88rem] text-[#44403A]">{r.text}</p>
           </div>
