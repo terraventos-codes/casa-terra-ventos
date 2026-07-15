@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Terra Ventos · Prévia do site final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FCFBF9;--card:#FFFFFF;--ink:#171512;--ink-soft:#6A665E;
+    --sand:#BE9E62;--sand-soft:#EEE6D6;--green:#37A24A;
+    --line:#EBE7E0;--line-2:#DED9D0;--wa:#1FA855;
+    --r-lg:28px;--r-md:18px;--r-sm:12px;
+    --shadow:0 22px 60px -26px rgba(23,21,18,.22);--shadow-sm:0 8px 24px -14px rgba(23,21,18,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-weight:800;line-height:1.06;letter-spacing:-.02em}
+  a{color:inherit;text-decoration:none;cursor:pointer}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  .serif{font-family:"Cormorant Garamond",serif}
+  svg.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--sand)}
+
+  .pill{display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-weight:700;font-size:.92rem;padding:12px 20px;border-radius:999px;border:1.5px solid transparent;transition:transform .2s,background .25s}
+  .pill:hover{transform:translateY(-2px)}
+  .pill-dark{background:var(--ink);color:#fff}
+  .pill-dark .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(55,162,74,.22)}
+  .pill-line{background:#fff;border-color:var(--line-2);color:var(--ink)}
+  .pill-lg{padding:15px 26px;font-size:1rem}
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(252,251,249,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1180px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+  .logo{display:flex;flex-direction:column;line-height:1;flex:none}
+  .logo .wave{width:44px;height:12px;stroke:var(--ink);fill:none;stroke-width:2.4;stroke-linecap:round;margin-bottom:5px}
+  .logo .name{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:1.3rem;letter-spacing:.14em;text-transform:lowercase}
+  .nav-links{display:flex;gap:24px;font-weight:600;font-size:.92rem;color:var(--ink-soft)}
+  .nav-links a{white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links a.on{color:var(--ink);border-color:var(--sand)}
+  .nav-right{display:flex;align-items:center;gap:12px}
+  .lang{display:flex;border:1.5px solid var(--line-2);border-radius:999px;padding:3px;background:#fff}
+  .lang button{border:none;background:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:.74rem;padding:6px 9px;border-radius:999px;color:var(--ink-soft)}
+  .lang button.on{background:var(--ink);color:#fff}
+
+  .page{display:none}
+  .page.active{display:block;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+
+  /* LISTING */
+  .listing-head{padding:32px 0 18px}
+  .listing-head h1{font-size:clamp(1.9rem,4vw,2.9rem)}
+  .meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px;font-size:.95rem;color:var(--ink-soft);font-weight:500}
+  .meta-row .star b{color:var(--sand)}
+  .sep{width:4px;height:4px;border-radius:50%;background:var(--line-2)}
+  .tag-sand{background:var(--sand-soft);color:#8a6d2f;font-weight:700;font-size:.8rem;padding:5px 12px;border-radius:999px}
+  .gallery{position:relative;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:9px;height:480px;border-radius:var(--r-lg);overflow:hidden;background:var(--line)}
+  .gallery figure{overflow:hidden;cursor:pointer;background:var(--sand-soft)}
+  .gallery figure img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+  .gallery figure:hover img{transform:scale(1.05)}
+  .gallery .big{grid-column:1/3;grid-row:1/3}
+  .see-all{position:absolute;right:18px;bottom:18px}
+
+  .body-grid{display:grid;grid-template-columns:1fr 380px;gap:56px;padding:40px 0 10px;align-items:start}
+  .divider{height:1px;background:var(--line);margin:32px 0}
+  .sum h2{font-size:1.5rem;font-weight:700}
+  .facts{margin-top:6px;color:var(--ink-soft);font-weight:500}
+  .highlights{display:flex;flex-direction:column;margin-top:20px}
+  .hl{display:flex;gap:16px;align-items:flex-start;padding:15px 0}
+  .hl .ico{color:var(--ink);margin-top:2px;flex:none}
+  .hl h4{font-size:1rem;font-weight:700;margin-bottom:2px}
+  .hl p{color:var(--ink-soft);font-size:.9rem}
+  .desc{color:#33302B;font-size:1.05rem;line-height:1.75}
+  .desc strong{color:var(--ink)}
+  .block-title{font-size:1.35rem;font-weight:700;margin-bottom:20px}
+  .amen{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}
+  .amen div{display:flex;align-items:center;gap:14px;font-size:1rem;padding:5px 0}
+  .amen .ico{color:var(--ink);flex:none}
+  .host{display:flex;gap:26px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:28px;box-shadow:var(--shadow-sm)}
+  .host-av{width:92px;height:92px;border-radius:50%;overflow:hidden;flex:none;background:var(--sand-soft)}
+  .host h3{font-size:1.4rem}
+  .host-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 12px;font-size:.84rem;font-weight:600;color:var(--ink-soft)}
+  .host-meta .star{color:var(--sand)}
+  .host p{color:var(--ink-soft);font-size:.94rem;max-width:52ch}
+  .host-badge{display:inline-block;margin-top:12px;font-size:.82rem;font-weight:700;color:var(--green)}
+  .map-box{border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);height:320px;background:var(--sand-soft)}
+  .map-box iframe{width:100%;height:100%;border:0;filter:grayscale(.2)}
+  .loc-note{margin-top:14px;color:var(--ink-soft);font-size:.95rem}
+
+  /* booking */
+  .book{position:sticky;top:88px}
+  .book-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow);padding:24px}
+  .book-top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px;gap:10px}
+  .bprice{font-size:1.15rem;font-weight:800}
+  .bprice small{display:block;font-weight:600;color:var(--ink-soft);font-size:.72rem;letter-spacing:0}
+  .book-top .rate{font-size:.84rem;font-weight:600;color:var(--ink-soft);white-space:nowrap}
+  .book-top .rate .star{color:var(--sand)}
+  .cal{border:1.5px solid var(--line-2);border-radius:12px;padding:14px}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .cal-head b{font-size:.92rem}
+  .cal-nav{display:flex;gap:6px}
+  .cal-nav button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line-2);background:#fff;cursor:pointer;font-size:.9rem;color:var(--ink)}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+  .cal-grid .dow{font-size:.62rem;font-weight:700;color:var(--ink-soft);text-align:center;padding:4px 0;text-transform:uppercase}
+  .cal-grid .day{aspect-ratio:1;display:grid;place-items:center;font-size:.8rem;border-radius:8px;cursor:pointer}
+  .cal-grid .day:hover:not(.off):not(.blocked){background:var(--sand-soft)}
+  .cal-grid .day.blocked{color:var(--line-2);text-decoration:line-through;cursor:not-allowed}
+  .cal-grid .day.off{visibility:hidden}
+  .cal-grid .day.sel{background:var(--ink);color:#fff}
+  .cal-grid .day.inrange{background:var(--sand-soft)}
+  .guests-row{display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--line-2);border-radius:12px;padding:10px 14px;margin-top:12px}
+  .guests-row label{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+  .guests-row select{border:none;background:none;font-family:inherit;font-size:.95rem;font-weight:600;color:var(--ink);outline:none;cursor:pointer}
+  .quote{margin-top:14px;background:var(--sand-soft);border-radius:12px;padding:14px 16px;font-size:.9rem}
+  .quote .big{font-size:1.3rem;font-weight:800}
+  .quote small{color:#8a6d2f;font-weight:700}
+  .book-card .cta{width:100%;justify-content:center;margin-top:14px;background:var(--ink);color:#fff}
+  .book-card .cta2{width:100%;justify-content:center;margin-top:8px;background:#fff;border:1.5px solid var(--line-2);color:var(--ink)}
+  .book-note{text-align:center;color:var(--ink-soft);font-size:.8rem;margin-top:12px}
+
+  /* experiences */
+  .exp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .exp{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--card);box-shadow:var(--shadow-sm)}
+  .exp .ph{height:110px;background:linear-gradient(135deg,var(--sand-soft),#DCCDA9)}
+  .exp .in{padding:16px}
+  .exp h4{font-size:1rem;margin-bottom:4px}
+  .exp p{font-size:.84rem;color:var(--ink-soft);margin-bottom:10px}
+  .exp .price{font-size:.78rem;font-weight:700;color:var(--sand)}
+
+  /* reviews */
+  .rev-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+  .rev-head .num{font-size:2.2rem;font-weight:800}
+  .rev-head .stars{color:var(--sand)}
+  .rev-note{font-size:.8rem;color:var(--ink-soft);margin-bottom:22px}
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .rev{border:1px solid var(--line);border-radius:var(--r-md);padding:20px;background:var(--card)}
+  .rev .rtop{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .rev .av{width:40px;height:40px;border-radius:50%;background:var(--sand-soft);flex:none}
+  .rev .nm{font-weight:700;font-size:.9rem}
+  .rev .st{color:var(--sand);font-size:.72rem}
+  .rev p{font-size:.88rem;color:#44403A}
+  .ex-chip{font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);background:var(--sand-soft);padding:3px 8px;border-radius:6px;margin-left:auto}
+
+  /* lead capture */
+  .leadcap{background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:44px;display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:center}
+  .leadcap h2{font-size:1.8rem;max-width:18ch}
+  .leadcap p{opacity:.75;margin-top:8px;font-size:.95rem}
+  .lead-form{display:flex;gap:10px;flex-wrap:wrap}
+  .lead-form input{flex:1;min-width:180px;padding:14px 16px;border-radius:12px;border:none;font-family:inherit;font-size:.95rem}
+  .lead-form .pill-dark{background:var(--green)}
+
+  /* CONTENT / PILLAR */
+  .chero{padding:44px 0 10px}
+  .breadcrumb{font-size:.82rem;color:var(--ink-soft);font-weight:600;margin-bottom:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .breadcrumb a:hover{color:var(--ink)}
+  .cpage h1{font-size:clamp(2rem,4.6vw,3.3rem);max-width:18ch}
+  .csub{color:var(--ink-soft);font-size:1.15rem;margin-top:14px;max-width:52ch}
+  .chero-img{height:340px;border-radius:var(--r-lg);overflow:hidden;margin:28px 0 0;background:var(--sand-soft)}
+  .cbody{display:grid;grid-template-columns:1fr 320px;gap:56px;padding:36px 0;align-items:start}
+  .prose h2{font-size:1.5rem;margin:28px 0 12px}
+  .prose h2:first-child{margin-top:0}
+  .prose p{color:#3a3730;margin-bottom:14px;font-size:1.04rem;line-height:1.75}
+  .prose ul{margin:0 0 14px 20px;color:#3a3730}
+  .prose li{margin-bottom:7px}
+  .cside{position:sticky;top:88px;display:flex;flex-direction:column;gap:16px}
+  .house-cta{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-sm)}
+  .house-cta .himg{height:150px;background:var(--sand-soft)}
+  .house-cta .in{padding:20px}
+  .house-cta h4{font-size:1.1rem;margin-bottom:4px}
+  .house-cta p{font-size:.86rem;color:var(--ink-soft);margin-bottom:14px}
+  .related{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:20px}
+  .related h4{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px}
+  .related a{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem;font-weight:600}
+  .related a:last-child{border:none}
+  .related a span{color:var(--sand)}
+
+  /* BLOG */
+  .blog-hero{padding:48px 0 30px}
+  .blog-hero h1{font-size:clamp(2rem,4.6vw,3.2rem)}
+  .blog-hero p{color:var(--ink-soft);font-size:1.15rem;margin-top:12px;max-width:52ch}
+  .post-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:20px}
+  .post-card{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--card);box-shadow:var(--shadow-sm);cursor:pointer;transition:transform .2s,box-shadow .2s}
+  .post-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .post-card .pimg{height:180px;background:var(--sand-soft)}
+  .post-card .pin{padding:20px}
+  .post-cat{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--sand)}
+  .post-card h3{font-size:1.15rem;margin:8px 0 8px;line-height:1.2}
+  .post-card p{font-size:.9rem;color:var(--ink-soft)}
+  .post-card .date{font-size:.76rem;color:var(--ink-soft);margin-top:12px;font-weight:600}
+
+  /* single post */
+  .post-wrap{max-width:760px;margin:0 auto}
+  .post-cat-lg{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--sand)}
+  .post-wrap h1{font-size:clamp(2rem,4.6vw,3rem);margin:12px 0;line-height:1.08}
+  .post-meta{color:var(--ink-soft);font-size:.9rem;font-weight:600;margin-bottom:24px}
+  .post-img{height:380px;border-radius:var(--r-lg);overflow:hidden;margin-bottom:30px;background:var(--sand-soft)}
+  .post-cta{margin:36px 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:24px;display:flex;gap:20px;align-items:center;box-shadow:var(--shadow-sm)}
+  .post-cta .pcimg{width:120px;height:80px;border-radius:12px;overflow:hidden;flex:none;background:var(--sand-soft)}
+  .post-cta h4{font-size:1.1rem;margin-bottom:3px}
+  .post-cta p{font-size:.86rem;color:var(--ink-soft)}
+  .post-cta .pill{margin-left:auto;flex:none}
+  .more-posts{border-top:1px solid var(--line);padding-top:26px;margin-top:36px}
+  .more-posts h4{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:16px}
+  .more-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+  /* FAQ */
+  .faq-list{max-width:760px}
+  .faq-item{border-bottom:1px solid var(--line)}
+  .faq-q{width:100%;text-align:left;background:none;border:none;cursor:pointer;font-family:inherit;font-size:1.1rem;font-weight:700;color:var(--ink);padding:22px 40px 22px 0;position:relative}
+  .faq-q::after{content:"+";position:absolute;right:6px;top:20px;color:var(--sand);font-size:1.4rem;transition:.2s}
+  .faq-item.open .faq-q::after{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+  .faq-a p{padding:0 0 22px;color:#3a3730}
+
+  footer{padding:60px 0 40px;border-top:1px solid var(--line);margin-top:40px}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px;margin-bottom:40px}
+  .foot-grid .logo{margin-bottom:14px}
+  footer p{color:var(--ink-soft);font-size:.94rem;max-width:36ch}
+  .foot-col h4{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin-bottom:16px}
+  .foot-col a,.foot-col div{display:block;font-size:.95rem;margin-bottom:10px;font-weight:500}
+  .foot-col a:hover{color:var(--sand)}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--ink-soft);font-weight:500}
+
+  .fab{position:fixed;right:22px;bottom:22px;z-index:60;display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:14px 20px;border-radius:999px;font-weight:700;font-size:.92rem;box-shadow:0 12px 34px -10px rgba(23,21,18,.5);transition:transform .2s}
+  .fab:hover{transform:translateY(-3px)}
+  .fab svg{width:19px;height:19px;fill:currentColor}
+
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(20,18,15,.92);display:none;overflow-y:auto;padding:70px 20px}
+  .lb.open{display:block}
+  .lb-close{position:fixed;top:20px;right:24px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.5);color:#fff;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:1.2rem}
+  .lb-grid{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+  .lb-grid img{width:100%;height:auto;border-radius:var(--r-md)}
+
+  .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:.85rem;font-weight:600;opacity:0;transition:.3s;z-index:80;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media(max-width:980px){
+    .body-grid,.cbody{grid-template-columns:1fr;gap:12px}
+    .book,.cside{position:static}.book-card,.cside{max-width:460px}
+    .exp-grid{grid-template-columns:1fr 1fr}.rev-grid{grid-template-columns:1fr}
+    .leadcap{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}
+    .post-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:640px){
+    .wrap,.nav-in{padding-left:20px;padding-right:20px}
+    .gallery{grid-template-columns:1fr;grid-template-rows:1fr;height:280px}
+    .gallery figure:not(.big){display:none}.gallery .big{grid-column:1;grid-row:1}
+    .amen{grid-template-columns:1fr}.host{flex-direction:column;text-align:center}
+    .exp-grid,.post-grid,.more-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}.fab span{display:none}.fab{padding:15px}
+    .nav-links{display:none}.post-cta{flex-direction:column;text-align:center}.post-cta .pill{margin:0}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="i-beach" viewBox="0 0 24 24"><path d="M4 20h16M6 20c1-6 5-9 5-9M11 11c3-2 7-1 7-1M11 11C9 8 10 4 10 4M11 11c-3 0-7 2-7 2"/></symbol>
+  <symbol id="i-kitchen" viewBox="0 0 24 24"><path d="M6 3v7M9 3v7M6 10h3v11M18 3c-2 0-3 2-3 5s1 4 3 4v9"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12a10 10 0 0114 0M8 15a6 6 0 018 0M12 18h.01"/></symbol>
+  <symbol id="i-bbq" viewBox="0 0 24 24"><path d="M4 8h16l-2 6H6L4 8zM8 14l-1 6M16 14l1 6M9 8V5M12 8V4M15 8V5"/></symbol>
+  <symbol id="i-outdoor" viewBox="0 0 24 24"><path d="M12 3v18M12 8l4-3M12 12l-4-3M12 8l-4-3M12 12l4-3M5 21h14"/></symbol>
+  <symbol id="i-work" viewBox="0 0 24 24"><path d="M3 6h18v11H3zM3 17l3 3M21 17l-3 3M9 6V4h6v2"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 13l2-6h12l2 6M4 13h16v5H4zM6 18v2M18 18v2"/></symbol>
+  <symbol id="i-pet" viewBox="0 0 24 24"><path d="M5 12a2 2 0 100-4 2 2 0 000 4zM19 12a2 2 0 100-4 2 2 0 000 4zM9 8a2 2 0 100-4 2 2 0 000 4zM15 8a2 2 0 100-4 2 2 0 000 4zM7 15c0-3 2-4 5-4s5 1 5 4-2 4-5 4-5-1-5-4z"/></symbol>
+  <symbol id="i-balcony" viewBox="0 0 24 24"><path d="M4 10h16M6 10V6a6 6 0 0112 0v4M4 10v10M20 10v10M9 13v4M15 13v4M4 20h16"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3 7-7 9-4-2-7-4-7-9V6l7-3zM9 12l2 2 4-4"/></symbol>
+</defs></svg>
+
+<nav>
+  <div class="nav-in">
+    <a class="logo" data-go="casa"><svg class="wave" viewBox="0 0 44 12"><path d="M2 8c4-8 8 0 12-4s8 8 12 0 8-8 12-4"/></svg><span class="name">terra ventos</span></a>
+    <div class="nav-links" id="navlinks">
+      <a data-go="casa" class="on">A casa</a>
+      <a data-go="prea">O Preá</a>
+      <a data-go="kitesurf">Kitesurf</a>
+      <a data-go="blog">Blog</a>
+      <a data-go="faq">FAQ</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang"><button class="on" data-lang="pt">PT</button><button data-lang="en">EN</button><button data-lang="es">ES</button></div>
+      <a class="pill pill-dark" onclick="wa()"><span class="dot"></span>Reservar</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== CASA ===== -->
+<div class="page active" id="page-casa">
+  <div class="wrap">
+    <div class="listing-head">
+      <h1>Casa Terra Ventos</h1>
+      <div class="meta-row">
+        <span class="star">★ <b>4,88</b></span><span class="sep"></span>
+        <span>33 avaliações</span><span class="sep"></span>
+        <span class="tag-sand">Anfitrião destaque</span><span class="sep"></span>
+        <span>Preá, Cruz · Ceará, Brasil</span>
+      </div>
+    </div>
+    <div class="gallery">
+      <figure class="big"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1613864657831968386/original/689364ed-bbed-49dd-8019-6d38d6c64794.jpeg?im_w=1600"></figure>
+      <figure><img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1613864657831968386/original/9045f7d9-4253-42aa-b32f-154a5dfb1fa6.jpeg?im_w=720"></figure>
+      <figure><img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1613864657831968386/original/a0ad9c78-2b7a-43c4-a6f1-93126c4b95aa.jpeg?im_w=720"></figure>
+      <figure><img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1613864657831968386/original/f70c5703-ba14-43dc-82a5-3ca4094c0612.jpeg?im_w=720"></figure>
+      <figure><img loading="lazy" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1613864657831968386/original/e70b6dab-8dcc-474e-973f-fbdb837e9c8c.jpeg?im_w=720"></figure>
+      <button class="pill pill-line see-all" onclick="openLb()">Mostrar todas as fotos</button>
+    </div>
+
+    <div class="body-grid">
+      <div>
+        <div class="sum">
+          <h2>Casa inteira em condomínio de alto padrão</h2>
+          <p class="facts">6 hóspedes · 3 quartos · 3 camas · 3 banheiros · 153 m²</p>
+        </div>
+        <div class="highlights">
+          <div class="hl"><svg class="ico"><use href="#i-pet"/></svg><div><h4>Pets são bem-vindos</h4><p>Leve seus amigos de quatro patas com você.</p></div></div>
+          <div class="hl"><svg class="ico"><use href="#i-shield"/></svg><div><h4>Comunicação nota 5</h4><p>Hóspedes recentes deram 5 estrelas ao Bernardo pela comunicação.</p></div></div>
+          <div class="hl"><svg class="ico"><use href="#i-beach"/></svg><div><h4>A passos do mar</h4><p>Em frente ao KiteLodge e ao GKC, no coração do Preá.</p></div></div>
+        </div>
+        <div class="divider"></div>
+        <p class="desc">Linda casa em condomínio de alto padrão no coração do Preá, com arquitetura moderna, atmosfera leve e móveis em madeira Muiracatiara. <strong>Praia, lagoas, vento e paz.</strong> São 153 m² com 3 quartos, suíte master com varanda, cozinha integrada, área gourmet com churrasqueira e espaço externo privativo para relaxar após o kite ou curtir o pôr do sol.</p>
+        <div class="divider"></div>
+        <h2 class="block-title">O que esse lugar oferece</h2>
+        <div class="amen">
+          <div><svg class="ico"><use href="#i-beach"/></svg>Acesso à praia</div>
+          <div><svg class="ico"><use href="#i-balcony"/></svg>Suíte master com varanda</div>
+          <div><svg class="ico"><use href="#i-kitchen"/></svg>Cozinha integrada</div>
+          <div><svg class="ico"><use href="#i-bbq"/></svg>Área gourmet com churrasqueira</div>
+          <div><svg class="ico"><use href="#i-outdoor"/></svg>Espaço externo privativo</div>
+          <div><svg class="ico"><use href="#i-wifi"/></svg>Wi-Fi rápido</div>
+          <div><svg class="ico"><use href="#i-work"/></svg>Espaço de trabalho</div>
+          <div><svg class="ico"><use href="#i-car"/></svg>Estacionamento gratuito</div>
+        </div>
+      </div>
+
+      <aside class="book">
+        <div class="book-card">
+          <div class="book-top">
+            <span class="bprice">R$ 890 <small>por noite · valor ilustrativo</small></span>
+            <span class="rate"><span class="star">★</span> 4,88 · 33</span>
+          </div>
+          <div class="cal">
+            <div class="cal-head"><b id="calLabel"></b><div class="cal-nav"><button onclick="calMove(-1)">‹</button><button onclick="calMove(1)">›</button></div></div>
+            <div class="cal-grid" id="calGrid"></div>
+          </div>
+          <div class="guests-row"><label>Hóspedes</label>
+            <select id="gp"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option></select>
+          </div>
+          <div class="quote" id="quote" style="display:none"></div>
+          <button class="pill cta" onclick="wa()"><svg style="width:17px;height:17px;fill:currentColor" viewBox="0 0 32 32"><path d="M16 3C9 3 3.5 8.5 3.5 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2.1c1.8 1 3.9 1.5 6 1.5 7 0 12.5-5.5 12.5-12.5S23 3 16 3z"/></svg>Reservar pelo WhatsApp</button>
+          <button class="pill cta2" onclick="toast('Pagamento direto entra na Fase 2')">Reservar e pagar agora</button>
+          <p class="book-note">Confirmação direta com o anfitrião. Sem taxas de plataforma.</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="divider"></div>
+    <div style="padding:20px 0 10px">
+      <p class="eyebrow">Experiências</p>
+      <h2 class="block-title" style="margin-top:8px">Aproveite o Preá ao máximo</h2>
+      <div class="exp-grid">
+        <div class="exp"><div class="ph"></div><div class="in"><h4>Aula de kite</h4><p>Com o KiteLodge e o GKC, ali na porta.</p><span class="price">Sob consulta</span></div></div>
+        <div class="exp"><div class="ph"></div><div class="in"><h4>Transfer</h4><p>De Fortaleza ou de Jericoacoara.</p><span class="price">Sob consulta</span></div></div>
+        <div class="exp"><div class="ph"></div><div class="in"><h4>Passeio de buggy</h4><p>Dunas, lagoas e o pôr do sol.</p><span class="price">Sob consulta</span></div></div>
+        <div class="exp"><div class="ph"></div><div class="in"><h4>Downwind</h4><p>Navegue de um point ao outro.</p><span class="price">Sob consulta</span></div></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div style="padding:10px 0">
+      <div class="rev-head"><span class="num">4,88</span><div><div class="stars">★★★★★</div><div style="font-size:.85rem;color:var(--ink-soft)">33 avaliações</div></div></div>
+      <p class="rev-note">Exemplos ilustrativos. As avaliações reais serão importadas do Airbnb.</p>
+      <div class="rev-grid">
+        <div class="rev"><div class="rtop"><div class="av"></div><div><div class="nm">Marina</div><div class="st">★★★★★ · fev 2026</div></div><span class="ex-chip">Exemplo</span></div><p>Casa impecável e pertinho do mar. O Bernardo respondeu tudo na hora. Voltaremos na próxima temporada de vento.</p></div>
+        <div class="rev"><div class="rtop"><div class="av"></div><div><div class="nm">Lucas</div><div class="st">★★★★★ · jan 2026</div></div><span class="ex-chip">Exemplo</span></div><p>Localização perfeita para o kite, a estrutura da área gourmet fez a diferença. Recomendo demais.</p></div>
+        <div class="rev"><div class="rtop"><div class="av"></div><div><div class="nm">Sofía</div><div class="st">★★★★★ · dez 2025</div></div><span class="ex-chip">Exemplo</span></div><p>Todo hermoso y muy bien ubicado. Comunicación excelente con el anfitrión. Una casa con mucho estilo.</p></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <h2 class="block-title">Conheça seu anfitrião</h2>
+    <div class="host">
+      <div class="host-av"><img src="https://a0.muscache.com/im/pictures/user/User/original/de465725-7b23-4c60-905f-b13ec15fa110.jpeg?im_w=240"></div>
+      <div>
+        <h3>Bernardo</h3>
+        <div class="host-meta"><span class="star">★ 4,88</span><span>33 avaliações</span><span>14 anos hospedando</span><span>PT · EN · ES</span></div>
+        <p>Nascido no Reino Unido, criado no Brasil. Empreendedor apaixonado por pessoas, natureza e kitesurf. Junto com a coanfitriã Gabriela, cuida de cada detalhe da sua estadia.</p>
+        <span class="host-badge">● Responde em até 1 hora</span>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <h2 class="block-title">Onde você vai estar</h2>
+    <div class="map-box"><iframe title="Preá" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-40.545%2C-2.930%2C-40.470%2C-2.882&layer=mapnik&marker=-2.906%2C-40.507"></iframe></div>
+    <p class="loc-note">Preá, Cruz · Ceará. Dentro do condomínio Villa Conduru, a poucos passos do mar e em frente ao KiteLodge e ao GKC.</p>
+
+    <div style="margin:44px 0 10px">
+      <div class="leadcap">
+        <div><h2>Avise quando abrir a temporada de vento</h2><p>Deixe seu e-mail e seja o primeiro a saber quando as datas de kite abrirem.</p></div>
+        <div class="lead-form"><input type="email" placeholder="seu@email.com"><button class="pill pill-dark" onclick="toast('Você entrou na lista de espera')">Quero ser avisado</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page cpage" id="page-prea"></div>
+<div class="page cpage" id="page-kitesurf"></div>
+<div class="page" id="page-blog"></div>
+<div class="page" id="page-post"></div>
+<div class="page" id="page-faq"></div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" data-go="casa"><svg class="wave" viewBox="0 0 44 12"><path d="M2 8c4-8 8 0 12-4s8 8 12 0 8-8 12-4"/></svg><span class="name">terra ventos</span></a>
+        <p>Curadoria de imóveis de luxo e hospedagem exclusiva no litoral do Ceará. Preá, Tatajuba e Bitupitá.</p>
+      </div>
+      <div class="foot-col"><h4>Navegar</h4>
+        <a data-go="prea">O Preá</a><a data-go="kitesurf">Kitesurf</a><a data-go="blog">Blog</a><a data-go="faq">Perguntas frequentes</a>
+      </div>
+      <div class="foot-col"><h4>Contato</h4>
+        <a onclick="wa()">+55 (85) 9 8557-2807</a><a href="mailto:info@terraventos.com.br">info@terraventos.com.br</a><div>Fortaleza · CE</div>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>Um projeto Terra Ventos</span><span>© 2026 Terra Ventos</span></div>
+  </div>
+</footer>
+
+<a class="fab" onclick="wa()"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.5 8.5 3.5 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2.1c1.8 1 3.9 1.5 6 1.5 7 0 12.5-5.5 12.5-12.5S23 3 16 3zm5.9 14.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2s-.8 1-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.4-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.5 3.8 6 5.3 2.9 1.2 3.5 1 4.1.9.6 0 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5z"/></svg><span>Fale conosco</span></a>
+
+<div class="lb" id="lb"><button class="lb-close" onclick="closeLb()">✕</button><div class="lb-grid" id="lbGrid"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const WA="5585985572807";
+const PHOTOS=["689364ed-bbed-49dd-8019-6d38d6c64794","9045f7d9-4253-42aa-b32f-154a5dfb1fa6","a0ad9c78-2b7a-43c4-a6f1-93126c4b95aa","f70c5703-ba14-43dc-82a5-3ca4094c0612","e70b6dab-8dcc-474e-973f-fbdb837e9c8c"];
+const IMG=id=>`https://a0.muscache.com/im/pictures/hosting/Hosting-1613864657831968386/original/${id}.jpeg?im_w=1200`;
+
+/* pillar pages */
+const PILLAR={
+ prea:{crumb:"O Preá",h1:"O Preá",sub:"Tudo sobre a vila mais ventada do Ceará, vizinha de Jericoacoara.",img:1,
+  body:`<h2>Por que o Preá</h2><p>O Preá é uma vila de pescadores que virou destino de quem busca vento, praia e sossego. Fica no município de Cruz, no litoral oeste do Ceará, e é vizinho de Jericoacoara. O mar aberto e as lagoas rasas fazem dele um dos points de kitesurf mais consistentes do mundo, com vento praticamente garantido na temporada.</p>
+  <p>Ao contrário de Jeri, o Preá tem menos aglomeração e mais espaço para respirar. É o lugar ideal para quem quer proximidade das ondas e do vento sem abrir mão de conforto e privacidade.</p>
+  <h2>O que fazer no Preá</h2><ul><li>Kitesurf e wingfoil na praia e nas lagoas</li><li>Passeios de buggy pelas dunas até Jericoacoara</li><li>Pôr do sol na duna e nos bares pé na areia</li><li>Gastronomia local com frutos do mar frescos</li></ul>
+  <h2>Onde se hospedar</h2><p>Ficar dentro de um condomínio de alto padrão, a passos do mar, muda a experiência. A Casa Terra Ventos fica no coração do Preá, em frente ao KiteLodge e ao GKC, com três suítes, área gourmet e espaço externo privativo.</p>`,
+  rel:[["kitesurf","go","Preá para kitesurf"],["chegar","post","Como chegar no Preá"],["fazer","post","O que fazer além do kite"],["comer","post","Onde comer no Preá"]]},
+ kitesurf:{crumb:"Kitesurf",h1:"Kitesurf no Preá",sub:"O guia completo do point de kite mais consistente do Brasil.",img:0,
+  body:`<h2>Por que o Preá</h2><p>O Preá é referência mundial para o kitesurf. O vento entra lateral e constante, perfeito para longas navegadas ao longo da praia, e as lagoas próximas oferecem águas rasas e planas, ideais para quem está evoluindo ou quer treinar manobras.</p>
+  <h2>Os spots</h2><ul><li>Praia do Preá: mar aberto, vento lateral, muito espaço</li><li>Lagoas: água plana para freestyle e primeiras aulas</li><li>Downwind: navegue do Preá até os points vizinhos</li></ul>
+  <h2>Vento e temporada</h2><p>A temporada de vento forte vai de meados do ano até o começo do ano seguinte. Nesse período o vento sopra quase todos os dias, o que faz do Preá um destino seguro para quem viaja só para velejar. Fora da temporada o vento é mais irregular.</p>
+  <h2>Para todos os níveis</h2><p>Com escolas na porta, como o KiteLodge e o GKC, é fácil ter aula, alugar equipamento ou contratar um instrutor. A Casa Terra Ventos é a base ideal: você sai de casa e já está na água.</p>`,
+  rel:[["prea","go","Sobre o Preá"],["epoca","post","Melhor época de vento"],["chegar","post","Como chegar no Preá"],["jeri","post","Perto de Jericoacoara"]]},
+};
+
+/* blog posts */
+const POSTS={
+ chegar:{cat:"Logística",title:"Como chegar no Preá",img:2,date:"12 jun 2026",
+  excerpt:"De Fortaleza ou de Jeri, o passo a passo para chegar até a vila.",
+  body:`<h2>De Fortaleza</h2><p>Do aeroporto de Fortaleza até o Preá são cerca de três a quatro horas de carro. A maior parte do trajeto é por estrada asfaltada, com o trecho final já próximo da vila. Transfer privativo é a forma mais confortável, e a gente ajuda a organizar.</p>
+  <h2>De Jericoacoara</h2><p>Do Preá para Jeri são poucos minutos de buggy ou 4x4 pela praia e pelas dunas. É por isso que muita gente escolhe se hospedar no Preá e visitar Jeri no passeio, com mais tranquilidade e melhor custo.</p>
+  <h2>Dicas rápidas</h2><ul><li>Combine o transfer com antecedência na temporada</li><li>Reserve o passeio de buggy pela casa</li><li>Chegue de dia para aproveitar a primeira tarde de vento</li></ul>`},
+ epoca:{cat:"Kitesurf",title:"Melhor época de vento no Preá",img:4,date:"3 jun 2026",
+  excerpt:"Quando o vento sopra mais forte e como planejar sua viagem de kite.",
+  body:`<h2>O calendário do vento</h2><p>O Preá tem vento na maior parte do ano, mas a temporada forte se concentra do meio do ano até o início do ano seguinte. Nesse período o alísio sopra com constância, garantindo dias de navegação quase ininterruptos.</p>
+  <h2>Alta e baixa temporada</h2><p>Na alta, as casas enchem e vale reservar com antecedência. Na baixa, o vento é mais irregular, porém o Preá segue lindo para descansar, curtir as lagoas e o pôr do sol. Se o foco é kite, mire a alta temporada.</p>
+  <p>Quer garantir suas datas? Entre na lista de espera da temporada e avisamos assim que abrir.</p>`},
+ jeri:{cat:"Destino",title:"Perto de Jericoacoara: por que ficar no Preá",img:3,date:"25 mai 2026",
+  excerpt:"O sossego do Preá com Jericoacoara a poucos minutos.",
+  body:`<h2>Jeri e Preá, lado a lado</h2><p>Jericoacoara é um dos destinos mais buscados do Brasil, e com razão. Mas ficar em Jeri nem sempre significa a melhor experiência: mais movimento, mais preço e menos privacidade. O Preá oferece o mesmo cenário de dunas, vento e mar, a poucos minutos de Jeri.</p>
+  <h2>O melhor dos dois</h2><p>Hospedado no Preá, você tem a estrutura e o vento na porta, e visita Jeri quando quiser, no passeio de buggy. Volta para uma casa espaçosa, com área gourmet e privacidade, longe da agitação.</p>`},
+ fazer:{cat:"Destino",title:"O que fazer no Preá além do kite",img:1,date:"14 mai 2026",
+  excerpt:"Dunas, lagoas, pôr do sol e passeios para quem não vive só do vento.",
+  body:`<h2>Além das ondas</h2><p>O Preá não é só kite. As dunas rendem passeios de buggy inesquecíveis, as lagoas de água doce são perfeitas para relaxar e o pôr do sol na duna é parada obrigatória.</p>
+  <h2>Sugestões</h2><ul><li>Passeio de buggy até Jericoacoara e a Pedra Furada</li><li>Tarde nas lagoas com rede dentro da água</li><li>Pôr do sol na duna com música ao vivo</li><li>Stand up paddle e caiaque nas lagoas</li></ul>
+  <p>Combine seus passeios direto pela casa, a gente organiza tudo.</p>`},
+ comer:{cat:"Destino",title:"Onde comer e beber no Preá",img:0,date:"2 mai 2026",
+  excerpt:"Frutos do mar frescos, bares pé na areia e a cozinha da própria casa.",
+  body:`<h2>Sabores do Preá</h2><p>A vila tem uma cena gastronômica surpreendente para o tamanho: peixes e frutos do mar frescos, cozinha internacional trazida pelos estrangeiros do kite e barracas pé na areia.</p>
+  <h2>Dicas</h2><ul><li>Frutos do mar frescos direto dos pescadores</li><li>Bares pé na areia para o fim de tarde</li><li>Opções internacionais na vila</li></ul>
+  <p>E quando quiser ficar em casa, a área gourmet com churrasqueira e a cozinha integrada dão conta do recado.</p>`},
+};
+const FAQ=[
+ ["Como funciona a reserva?","Você escolhe as datas e o número de hóspedes e envia a mensagem já pronta pelo WhatsApp. Confirmamos disponibilidade e valores na hora, sem taxa de plataforma."],
+ ["A casa aceita pets?","Sim, seus amigos de quatro patas são bem-vindos. É só avisar na reserva."],
+ ["Qual o horário de check-in?","O check-in é a partir das 15h. Combinamos os detalhes de chegada com você pelo WhatsApp."],
+ ["A casa fica perto dos points de kite?","Fica no coração do Preá, em frente ao KiteLodge e ao GKC, a poucos passos do mar."],
+ ["Vocês ajudam com transfer e aula de kite?","Sim. Organizamos transfer de Fortaleza ou de Jeri, aula de kite e passeios. É só pedir."],
+ ["Qual a melhor época para ir?","A temporada de vento forte vai do meio do ano ao começo do ano seguinte. Na alta, reserve com antecedência."],
+];
+
+function relLink(r){return r[1]==="post"?`<a data-post="${r[0]}">${r[2]}<span>›</span></a>`:`<a data-go="${r[0]}">${r[2]}<span>›</span></a>`;}
+function pillarHTML(k){
+ const d=PILLAR[k];
+ return `<div class="wrap"><div class="chero">
+   <div class="breadcrumb"><a data-go="casa">A casa</a><span>›</span><span>${d.crumb}</span></div>
+   <h1>${d.h1}</h1><p class="csub">${d.sub}</p>
+   <div class="chero-img"><img src="${IMG(PHOTOS[d.img])}"></div></div>
+ <div class="cbody">
+   <div class="prose">${d.body}</div>
+   <div class="cside">
+     <div class="house-cta"><div class="himg"><img src="${IMG(PHOTOS[0])}"></div><div class="in"><h4>Casa Terra Ventos</h4><p>3 suítes, a passos do mar, no coração do Preá.</p><a class="pill pill-dark" style="width:100%;justify-content:center" data-go="casa"><span class="dot"></span>Ver a casa</a></div></div>
+     <div class="related"><h4>Continue explorando</h4>${d.rel.map(relLink).join("")}</div>
+   </div>
+ </div></div>`;
+}
+function blogHTML(){
+ return `<div class="wrap"><div class="blog-hero">
+   <div class="breadcrumb"><a data-go="casa">A casa</a><span>›</span><span>Blog</span></div>
+   <h1>Blog do Preá</h1><p>Guias, dicas e histórias sobre o Preá, o kitesurf e a vida no litoral oeste do Ceará.</p></div>
+   <div class="post-grid">${Object.entries(POSTS).map(([k,p])=>`
+     <article class="post-card" data-post="${k}"><div class="pimg"><img src="${IMG(PHOTOS[p.img])}"></div>
+       <div class="pin"><span class="post-cat">${p.cat}</span><h3>${p.title}</h3><p>${p.excerpt}</p><div class="date">${p.date}</div></div></article>`).join("")}
+   </div></div>`;
+}
+function postHTML(k){
+ const p=POSTS[k];
+ const others=Object.entries(POSTS).filter(([x])=>x!==k).slice(0,2);
+ return `<div class="wrap"><div class="post-wrap">
+   <div class="breadcrumb" style="margin-top:40px"><a data-go="casa">A casa</a><span>›</span><a data-go="blog">Blog</a><span>›</span><span>${p.title}</span></div>
+   <span class="post-cat-lg">${p.cat}</span><h1>${p.title}</h1><div class="post-meta">${p.date} · Terra Ventos</div>
+   <div class="post-img"><img src="${IMG(PHOTOS[p.img])}"></div>
+   <div class="prose">${p.body}</div>
+   <div class="post-cta"><div class="pcimg"><img src="${IMG(PHOTOS[0])}"></div><div><h4>Casa Terra Ventos</h4><p>Sua base no coração do Preá.</p></div><a class="pill pill-dark" data-go="casa"><span class="dot"></span>Ver a casa</a></div>
+   <div class="more-posts"><h4>Leia também</h4><div class="more-grid">${others.map(([x,o])=>`
+     <article class="post-card" data-post="${x}"><div class="pimg" style="height:130px"><img src="${IMG(PHOTOS[o.img])}"></div><div class="pin"><span class="post-cat">${o.cat}</span><h3 style="font-size:1.05rem">${o.title}</h3></div></article>`).join("")}</div></div>
+ </div></div>`;
+}
+function faqHTML(){
+ return `<div class="wrap"><div class="chero">
+   <div class="breadcrumb"><a data-go="casa">A casa</a><span>›</span><span>Perguntas frequentes</span></div>
+   <h1>Perguntas frequentes</h1><p class="csub">Tudo que você precisa saber antes de reservar.</p></div>
+   <div class="faq-list">${FAQ.map(f=>`<div class="faq-item"><button class="faq-q" onclick="this.parentNode.classList.toggle('open');const a=this.nextElementSibling;a.style.maxHeight=a.style.maxHeight?'':a.scrollHeight+'px'">${f[0]}</button><div class="faq-a"><p>${f[1]}</p></div></div>`).join("")}</div>
+   <div style="margin:40px 0 10px;max-width:760px"><a class="pill pill-dark" data-go="casa"><span class="dot"></span>Ver a casa e reservar</a></div></div>`;
+}
+document.getElementById("page-prea").innerHTML=pillarHTML("prea");
+document.getElementById("page-kitesurf").innerHTML=pillarHTML("kitesurf");
+document.getElementById("page-blog").innerHTML=blogHTML();
+document.getElementById("page-faq").innerHTML=faqHTML();
+
+/* router */
+function show(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+function go(k){show("page-"+k);document.querySelectorAll("#navlinks a").forEach(a=>a.classList.toggle("on",a.dataset.go===k));}
+function openPost(k){document.getElementById("page-post").innerHTML=postHTML(k);show("page-post");document.querySelectorAll("#navlinks a").forEach(a=>a.classList.toggle("on",a.dataset.go==="blog"));}
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(g.dataset.go);return;}
+  const pp=e.target.closest("[data-post]");if(pp){e.preventDefault();openPost(pp.dataset.post);return;}
+});
+
+/* calendar */
+let calDate=new Date(),ci=null,co=null;
+const BLOCKED={};[8,9,10,21,22].forEach(d=>BLOCKED[`${calDate.getFullYear()}-${calDate.getMonth()}-${d}`]=true);
+const MON=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const DOW=["D","S","T","Q","Q","S","S"];
+function renderCal(){
+  const y=calDate.getFullYear(),m=calDate.getMonth();
+  document.getElementById("calLabel").textContent=MON[m]+" "+y;
+  const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+  let h=DOW.map(d=>`<div class="dow">${d}</div>`).join("");
+  for(let i=0;i<first;i++)h+=`<div class="day off"></div>`;
+  for(let d=1;d<=days;d++){
+    const key=`${y}-${m}-${d}`,blk=BLOCKED[key],cur=new Date(y,m,d);let cls="day";
+    if(blk)cls+=" blocked";
+    if(ci&&cur.getTime()===ci.getTime())cls+=" sel";
+    if(co&&cur.getTime()===co.getTime())cls+=" sel";
+    if(ci&&co&&cur>ci&&cur<co)cls+=" inrange";
+    h+=`<div class="${cls}" ${blk?'':`onclick="pick(${y},${m},${d})"`}>${d}</div>`;
+  }
+  document.getElementById("calGrid").innerHTML=h;
+}
+function pick(y,m,d){const day=new Date(y,m,d);if(!ci||co){ci=day;co=null;}else if(day>ci){co=day;}else{ci=day;}renderCal();quote();}
+function calMove(n){calDate=new Date(calDate.getFullYear(),calDate.getMonth()+n,1);renderCal();}
+function fmt(d){return d?`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`:"a definir";}
+function quote(){const q=document.getElementById("quote");if(ci&&co){const nights=Math.round((co-ci)/86400000),total=nights*890;q.style.display="block";q.innerHTML=`<span class="big">R$ ${total.toLocaleString('pt-BR')}</span> · ${nights} ${nights>1?'noites':'noite'}<br><small>estimativa · valor ilustrativo</small>`;}else q.style.display="none";}
+renderCal();
+
+function wa(){const g=document.getElementById("gp")?document.getElementById("gp").value:6;const msg=`Olá! Tenho interesse na Casa Terra Ventos, no Preá.%0A%0ACheck-in: ${fmt(ci)}%0ACheckout: ${fmt(co)}%0AHóspedes: ${g}%0A%0APoderia confirmar disponibilidade e valores?`;window.open(`https://wa.me/${WA}?text=${msg}`,"_blank");}
+
+const lb=document.getElementById("lb"),lbGrid=document.getElementById("lbGrid");
+function openLb(){lbGrid.innerHTML=PHOTOS.map(p=>`<img src="${IMG(p)}">`).join("");lb.classList.add("open");document.body.style.overflow="hidden";}
+function closeLb(){lb.classList.remove("open");document.body.style.overflow="";}
+lb.onclick=e=>{if(e.target===lb)closeLb()};addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()});
+
+let tt;function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2200);}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".lang button").forEach(x=>x.classList.remove("on"));b.classList.add("on");if(b.dataset.lang!=="pt")toast("Prévia em português. Site final em PT · EN · ES");});
+</script>
+</body>
+</html>

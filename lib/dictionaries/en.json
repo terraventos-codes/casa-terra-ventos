@@ -1,0 +1,223 @@
+{
+  "locale": "en",
+  "nav": {
+    "casa": "The house",
+    "prea": "Preá",
+    "kitesurf": "Kitesurf",
+    "blog": "Blog",
+    "faq": "FAQ",
+    "reservar": "Book",
+    "fale": "Chat with us"
+  },
+  "meta": {
+    "homeTitle": "Casa Terra Ventos · Stay in Preá, Ceará",
+    "homeDescription": "Entire house in a high-end gated community in the heart of Preá, steps from the sea. Direct booking on WhatsApp, no platform fees."
+  },
+  "listing": {
+    "h1": "Casa Terra Ventos",
+    "rating": "4.88",
+    "reviewsCount": "33 reviews",
+    "hostTag": "Standout host",
+    "location": "Preá, Cruz · Ceará, Brazil",
+    "seeAll": "Show all photos",
+    "sumTitle": "Entire house in a high-end gated community",
+    "sumFacts": "6 guests · 3 bedrooms · 3 beds · 3 baths · 153 m²",
+    "highlights": [
+      {
+        "icon": "pet",
+        "title": "Pets welcome",
+        "text": "Bring your four-legged friends along."
+      },
+      {
+        "icon": "shield",
+        "title": "5-star communication",
+        "text": "Recent guests rated Bernardo 5 stars for communication."
+      },
+      {
+        "icon": "beach",
+        "title": "Steps from the sea",
+        "text": "Facing KiteLodge and GKC, in the heart of Preá."
+      }
+    ],
+    "desc": "Beautiful house in a high-end gated community in the heart of Preá, with modern architecture, a light atmosphere and Muiracatiara wood furniture. Beach, lagoons, wind and peace. 153 m² with 3 bedrooms, a master suite with balcony, open kitchen, gourmet area with barbecue and a private outdoor space to relax after the kite or enjoy the sunset. Ideal for families, friends and kitesurfers looking for comfort, location and style.",
+    "amenTitle": "What this place offers",
+    "amenities": [
+      {
+        "icon": "beach",
+        "label": "Beach access"
+      },
+      {
+        "icon": "balcony",
+        "label": "Master suite with balcony"
+      },
+      {
+        "icon": "kitchen",
+        "label": "Open kitchen"
+      },
+      {
+        "icon": "bbq",
+        "label": "Gourmet area with barbecue"
+      },
+      {
+        "icon": "outdoor",
+        "label": "Private outdoor space"
+      },
+      {
+        "icon": "wifi",
+        "label": "Fast Wi-Fi"
+      },
+      {
+        "icon": "work",
+        "label": "Dedicated workspace"
+      },
+      {
+        "icon": "car",
+        "label": "Free parking"
+      },
+      {
+        "icon": "pet",
+        "label": "Pet friendly"
+      },
+      {
+        "icon": "shield",
+        "label": "Check-in from 3 PM"
+      }
+    ]
+  },
+  "experiences": {
+    "eyebrow": "Experiences",
+    "title": "Make the most of Preá",
+    "items": [
+      {
+        "title": "Kite lesson",
+        "text": "With KiteLodge and GKC, right at your door.",
+        "price": "On request",
+        "image": "https://plus.unsplash.com/premium_photo-1683195763451-6f94911cf522?auto=format&fit=crop&q=80&w=800"
+      },
+      {
+        "title": "Transfer",
+        "text": "From Fortaleza or Jericoacoara.",
+        "price": "On request",
+        "image": "https://images.unsplash.com/photo-1533558701576-23c65e0272fb?auto=format&fit=crop&q=80&w=800"
+      },
+      {
+        "title": "Buggy tour",
+        "text": "Dunes, lagoons and the sunset.",
+        "price": "On request",
+        "image": "https://plus.unsplash.com/premium_photo-1680346551652-556c2b7f7b64?auto=format&fit=crop&q=80&w=800"
+      },
+      {
+        "title": "Downwind",
+        "text": "Sail from one spot to another.",
+        "price": "On request",
+        "image": "https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&q=80&w=800"
+      }
+    ]
+  },
+  "reviews": {
+    "rating": "4.88",
+    "count": "33 reviews",
+    "note": "Illustrative examples. Real reviews will be imported from Airbnb.",
+    "items": [
+      {
+        "name": "Marina",
+        "stars": "★★★★★",
+        "date": "Feb 2026",
+        "text": "Spotless house, right by the sea. Bernardo replied instantly to everything. We'll be back next wind season.",
+        "tag": "Example",
+        "avatar": "https://randomuser.me/api/portraits/women/44.jpg"
+      },
+      {
+        "name": "Lucas",
+        "stars": "★★★★★",
+        "date": "Jan 2026",
+        "text": "Perfect location for kiting, the gourmet area made all the difference. Highly recommend.",
+        "tag": "Example",
+        "avatar": "https://randomuser.me/api/portraits/men/46.jpg"
+      },
+      {
+        "name": "Sofía",
+        "stars": "★★★★★",
+        "date": "Dec 2025",
+        "text": "Beautiful and very well located. Excellent communication with the host. A house full of style.",
+        "tag": "Example",
+        "avatar": "https://randomuser.me/api/portraits/women/68.jpg"
+      }
+    ]
+  },
+  "proof": [
+    "10+ years of curation on the Ceará coast",
+    "Communication rated 5 stars"
+  ],
+  "host": {
+    "title": "Meet your host",
+    "name": "Bernardo",
+    "meta": [
+      "★ 4.88",
+      "33 reviews",
+      "14 years hosting",
+      "PT · EN · ES"
+    ],
+    "bio": "Born in the UK, raised in Brazil. An entrepreneur in love with people, nature and kitesurfing. Together with co-host Gabriela, he looks after every detail of your stay.",
+    "badge": "Replies within 1 hour"
+  },
+  "location": {
+    "title": "Where you'll be",
+    "note": "Preá, Cruz · Ceará. Inside the Villa Conduru community, steps from the sea and facing KiteLodge and GKC. One of the most consistent kitesurf spots in the world."
+  },
+  "lead": {
+    "title": "Get notified when wind season opens",
+    "text": "Leave your email and be the first to know when the kite dates open.",
+    "placeholder": "you@email.com",
+    "cta": "Notify me",
+    "toast": "You're on the waiting list"
+  },
+  "booking": {
+    "checkRates": "Check rates",
+    "illustrative": "illustrative rate",
+    "checkin": "Check-in",
+    "checkout": "Checkout",
+    "guests": "Guests",
+    "cta": "Book on WhatsApp",
+    "cta2": "Request booking",
+    "cta2Toast": "Direct payment ships in Phase 2",
+    "note": "Direct confirmation with the host. No platform fees.",
+    "trust": "Direct, secure booking on the official WhatsApp.",
+    "nights": "nights",
+    "night": "night",
+    "estimate": "estimate · illustrative rate",
+    "toDefine": "to define"
+  },
+  "footer": {
+    "about": "Curation of luxury real estate and exclusive stays on the Ceará coast. Preá, Tatajuba and Bitupitá.",
+    "navTitle": "Explore",
+    "contactTitle": "Contact",
+    "phone": "+55 (85) 9 8557-2807",
+    "email": "info@terraventos.com.br",
+    "city": "Fortaleza · CE",
+    "project": "A Terra Ventos project",
+    "copyright": "© 2026 Terra Ventos"
+  },
+  "blog": {
+    "breadcrumb": "Blog",
+    "heroTitle": "The Preá Blog",
+    "heroSubtitle": "Guides, tips and stories about Preá, kitesurfing and life on Ceará's west coast.",
+    "readAlso": "Read also",
+    "ctaTitle": "Casa Terra Ventos",
+    "ctaText": "Your base in the heart of Preá.",
+    "ctaButton": "See the house"
+  },
+  "faq": {
+    "breadcrumb": "FAQ",
+    "title": "Frequently asked questions",
+    "subtitle": "Everything you need to know before booking.",
+    "cta": "See the house and book"
+  },
+  "pillar": {
+    "houseCtaTitle": "Casa Terra Ventos",
+    "houseCtaText": "3 suites, steps from the sea, in the heart of Preá.",
+    "houseCtaButton": "See the house",
+    "relatedTitle": "Keep exploring"
+  },
+  "breadcrumbHome": "The house"
+}

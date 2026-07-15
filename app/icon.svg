@@ -1,0 +1,12 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background with the premium soft-green palette -->
+  <rect width="32" height="32" rx="8" fill="#EEF7F0"/>
+  <!-- Outline of the rect for depth -->
+  <rect x="1" y="1" width="30" height="30" rx="7" stroke="#1D7D3E" stroke-width="1.5" stroke-opacity="0.1"/>
+  
+  <!-- Abstract House / Wind / Kite Shape -->
+  <path d="M16 6L6 14.5H9V24H14V19H18V24H23V14.5H26L16 6Z" fill="#1D7D3E"/>
+  
+  <!-- Wave / Wind line cutting through -->
+  <path d="M6 18C10 18 12 21 16 21C20 21 22 18 26 18" stroke="#EEF7F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

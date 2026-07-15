@@ -1,0 +1,208 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { buildWhatsappUrl } from "@/lib/whatsapp";
+import { showToast } from "@/lib/toast";
+import { cn, pillClasses } from "@/lib/ui";
+import { WhatsappIcon } from "@/components/WhatsappIcon";
+import type { Locale, Dictionary } from "@/lib/i18n";
+
+const BLOCKED_DAYS = [8, 9, 10, 21, 22];
+const NIGHTLY_RATE = 890;
+
+function sameDay(a: Date, b: Date) {
+  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
+
+function fmt(date: Date | null) {
+  if (!date) return undefined;
+  return `${String(date.getDate()).padStart(2, "0")}/${String(date.getMonth() + 1).padStart(2, "0")}/${date.getFullYear()}`;
+}
+
+export function BookingCard({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+  const { booking } = dict;
+  const today = useMemo(() => new Date(), []);
+  const [guests, setGuests] = useState(6);
+  const [calDate, setCalDate] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1));
+  const [checkin, setCheckin] = useState<Date | null>(null);
+  const [checkout, setCheckout] = useState<Date | null>(null);
+
+  const monthLabel = useMemo(
+    () => new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(calDate),
+    [calDate, locale]
+  );
+
+  const weekdayLabels = useMemo(() => {
+    const sunday = new Date(2024, 0, 7);
+    return Array.from({ length: 7 }, (_, i) => {
+      const d = new Date(sunday);
+      d.setDate(sunday.getDate() + i);
+      return new Intl.DateTimeFormat(locale, { weekday: "narrow" }).format(d);
+    });
+  }, [locale]);
+
+  const cells = useMemo(() => {
+    const year = calDate.getFullYear();
+    const month = calDate.getMonth();
+    const firstWeekday = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const isCurrentMonth = year === today.getFullYear() && month === today.getMonth();
+    const blocked = new Set(isCurrentMonth ? BLOCKED_DAYS : []);
+    const list: Array<{ date: Date; blocked: boolean } | null> = [];
+    for (let i = 0; i < firstWeekday; i++) list.push(null);
+    for (let d = 1; d <= daysInMonth; d++) {
+      list.push({ date: new Date(year, month, d), blocked: blocked.has(d) });
+    }
+    return list;
+  }, [calDate, today]);
+
+  function pick(date: Date) {
+    if (!checkin || checkout) {
+      setCheckin(date);
+      setCheckout(null);
+    } else if (date > checkin) {
+      setCheckout(date);
+    } else {
+      setCheckin(date);
+    }
+  }
+
+  const nights = checkin && checkout ? Math.round((checkout.getTime() - checkin.getTime()) / 86400000) : 0;
+  const total = nights * NIGHTLY_RATE;
+
+  function handleWhatsapp() {
+    const url = buildWhatsappUrl(locale, { checkin: fmt(checkin), checkout: fmt(checkout), guests });
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  return (
+    <aside className="sticky top-[88px] max-[980px]:static max-[980px]:max-w-[460px]">
+      <div className="rounded-md border border-line bg-card p-6 shadow-card">
+        <div className="mb-4 flex items-baseline justify-between gap-2.5">
+          <span className="text-[1.15rem] font-extrabold">
+            {booking.checkRates}
+            <small className="mt-0.5 block text-[0.72rem] font-semibold text-ink-soft">
+              {booking.illustrative}
+            </small>
+          </span>
+          <span className="text-[0.84rem] font-semibold whitespace-nowrap text-ink-soft">
+            <span className="text-sand">★</span> {dict.listing.rating} · {dict.reviews.count}
+          </span>
+        </div>
+
+        <div className="rounded-xl border-[1.5px] border-line-2 p-3.5">
+          <div className="mb-2.5 flex items-center justify-between">
+            <b className="text-[0.92rem] capitalize">{monthLabel}</b>
+            <div className="flex gap-1.5">
+              <button
+                type="button"
+                aria-label="Previous month"
+                onClick={() => setCalDate(new Date(calDate.getFullYear(), calDate.getMonth() - 1, 1))}
+                className="flex h-7 w-7 items-center justify-center rounded-full border border-line-2 bg-white text-[0.9rem] text-ink"
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                aria-label="Next month"
+                onClick={() => setCalDate(new Date(calDate.getFullYear(), calDate.getMonth() + 1, 1))}
+                className="flex h-7 w-7 items-center justify-center rounded-full border border-line-2 bg-white text-[0.9rem] text-ink"
+              >
+                ›
+              </button>
+            </div>
+          </div>
+          <div className="grid grid-cols-7 gap-[3px]">
+            {weekdayLabels.map((w, i) => (
+              <div key={i} className="py-1 text-center text-[0.62rem] font-bold text-ink-soft uppercase">
+                {w}
+              </div>
+            ))}
+            {cells.map((cell, i) => {
+              if (!cell) return <div key={i} className="invisible aspect-square" />;
+              const isEdge = (checkin && sameDay(cell.date, checkin)) || (checkout && sameDay(cell.date, checkout));
+              const inRange = checkin && checkout && cell.date > checkin && cell.date < checkout;
+              return (
+                <button
+                  type="button"
+                  key={i}
+                  disabled={cell.blocked}
+                  onClick={() => pick(cell.date)}
+                  className={cn(
+                    "grid aspect-square place-items-center rounded-lg text-[0.8rem]",
+                    cell.blocked
+                      ? "cursor-not-allowed text-line-2 line-through"
+                      : "cursor-pointer hover:bg-sand-soft",
+                    isEdge && "bg-ink text-white hover:bg-ink",
+                    inRange && "bg-sand-soft"
+                  )}
+                >
+                  {cell.date.getDate()}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="mt-3 flex items-center justify-between rounded-xl border-[1.5px] border-line-2 px-3.5 py-2.5">
+          <label className="text-[0.68rem] font-extrabold tracking-[0.1em] uppercase">
+            {booking.guests}
+          </label>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              aria-label="Decrease guests"
+              disabled={guests <= 1}
+              onClick={() => setGuests(g => Math.max(1, g - 1))}
+              className="flex h-7 w-7 items-center justify-center rounded-full border border-line-2 bg-white text-ink disabled:opacity-30 disabled:cursor-not-allowed hover:bg-sand-soft transition-colors"
+            >
+              <span className="text-[1.2rem] leading-none mb-[2px]">−</span>
+            </button>
+            <span className="w-3 text-center text-[0.95rem] font-bold text-ink">{guests}</span>
+            <button
+              type="button"
+              aria-label="Increase guests"
+              disabled={guests >= 6}
+              onClick={() => setGuests(g => Math.min(6, g + 1))}
+              className="flex h-7 w-7 items-center justify-center rounded-full border border-line-2 bg-white text-ink disabled:opacity-30 disabled:cursor-not-allowed hover:bg-sand-soft transition-colors"
+            >
+              <span className="text-[1.2rem] leading-none mb-[2px]">+</span>
+            </button>
+          </div>
+        </div>
+
+        {nights > 0 && (
+          <div className="mt-3.5 rounded-xl bg-sand-soft px-4 py-3.5 text-[0.9rem]">
+            <span className="text-[1.3rem] font-extrabold">
+              {new Intl.NumberFormat(locale, {
+                style: "currency",
+                currency: "BRL",
+                maximumFractionDigits: 0,
+              }).format(total)}
+            </span>{" "}
+            · {nights} {nights > 1 ? booking.nights : booking.night}
+            <br />
+            <small className="font-bold text-[#8a6d2f]">{booking.estimate}</small>
+          </div>
+        )}
+
+        <button
+          type="button"
+          onClick={handleWhatsapp}
+          className={pillClasses({ className: "mt-3.5 w-full justify-center bg-ink text-white" })}
+        >
+          <WhatsappIcon />
+          {booking.cta}
+        </button>
+        <button
+          type="button"
+          onClick={() => showToast(booking.cta2Toast)}
+          className={pillClasses({ variant: "line", className: "mt-2 w-full justify-center" })}
+        >
+          {booking.cta2}
+        </button>
+        <p className="mt-3 text-center text-[0.8rem] text-ink-soft">{booking.note}</p>
+      </div>
+    </aside>
+  );
+}

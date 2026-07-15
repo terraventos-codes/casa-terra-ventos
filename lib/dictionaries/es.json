@@ -1,0 +1,223 @@
+{
+  "locale": "es",
+  "nav": {
+    "casa": "La casa",
+    "prea": "Preá",
+    "kitesurf": "Kitesurf",
+    "blog": "Blog",
+    "faq": "FAQ",
+    "reservar": "Reservar",
+    "fale": "Habla con nosotros"
+  },
+  "meta": {
+    "homeTitle": "Casa Terra Ventos · Alojamiento en Preá, Ceará",
+    "homeDescription": "Casa entera en condominio de alto nivel en el corazón de Preá, a pasos del mar. Reserva directa por WhatsApp, sin comisiones de plataforma."
+  },
+  "listing": {
+    "h1": "Casa Terra Ventos",
+    "rating": "4,88",
+    "reviewsCount": "33 reseñas",
+    "hostTag": "Anfitrión destacado",
+    "location": "Preá, Cruz · Ceará, Brasil",
+    "seeAll": "Mostrar todas las fotos",
+    "sumTitle": "Casa entera en condominio de alto nivel",
+    "sumFacts": "6 huéspedes · 3 habitaciones · 3 camas · 3 baños · 153 m²",
+    "highlights": [
+      {
+        "icon": "pet",
+        "title": "Se admiten mascotas",
+        "text": "Trae a tus amigos de cuatro patas."
+      },
+      {
+        "icon": "shield",
+        "title": "Comunicación de 5 estrellas",
+        "text": "Huéspedes recientes dieron 5 estrellas a Bernardo por la comunicación."
+      },
+      {
+        "icon": "beach",
+        "title": "A pasos del mar",
+        "text": "Frente al KiteLodge y al GKC, en el corazón de Preá."
+      }
+    ],
+    "desc": "Hermosa casa en condominio de alto nivel en el corazón de Preá, con arquitectura moderna, atmósfera ligera y muebles en madera Muiracatiara. Playa, lagunas, viento y paz. 153 m² con 3 habitaciones, suite máster con balcón, cocina integrada, zona gourmet con parrilla y un espacio exterior privado para relajarse tras el kite o disfrutar del atardecer. Ideal para familias, amigos y kitesurfistas que buscan confort, ubicación y estilo.",
+    "amenTitle": "Lo que ofrece este lugar",
+    "amenities": [
+      {
+        "icon": "beach",
+        "label": "Acceso a la playa"
+      },
+      {
+        "icon": "balcony",
+        "label": "Suite máster con balcón"
+      },
+      {
+        "icon": "kitchen",
+        "label": "Cocina integrada"
+      },
+      {
+        "icon": "bbq",
+        "label": "Zona gourmet con parrilla"
+      },
+      {
+        "icon": "outdoor",
+        "label": "Espacio exterior privado"
+      },
+      {
+        "icon": "wifi",
+        "label": "Wi-Fi rápido"
+      },
+      {
+        "icon": "work",
+        "label": "Espacio de trabajo"
+      },
+      {
+        "icon": "car",
+        "label": "Aparcamiento gratuito"
+      },
+      {
+        "icon": "pet",
+        "label": "Se admiten mascotas"
+      },
+      {
+        "icon": "shield",
+        "label": "Check-in desde las 15h"
+      }
+    ]
+  },
+  "experiences": {
+    "eyebrow": "Experiencias",
+    "title": "Disfruta el Preá al máximo",
+    "items": [
+      {
+        "title": "Clase de kite",
+        "text": "Con el KiteLodge y el GKC, en la puerta.",
+        "price": "Consultar",
+        "image": "https://plus.unsplash.com/premium_photo-1683195763451-6f94911cf522?auto=format&fit=crop&q=80&w=800"
+      },
+      {
+        "title": "Transfer",
+        "text": "Desde Fortaleza o Jericoacoara.",
+        "price": "Consultar",
+        "image": "https://images.unsplash.com/photo-1533558701576-23c65e0272fb?auto=format&fit=crop&q=80&w=800"
+      },
+      {
+        "title": "Paseo en buggy",
+        "text": "Dunas, lagunas y el atardecer.",
+        "price": "Consultar",
+        "image": "https://plus.unsplash.com/premium_photo-1680346551652-556c2b7f7b64?auto=format&fit=crop&q=80&w=800"
+      },
+      {
+        "title": "Downwind",
+        "text": "Navega de un spot a otro.",
+        "price": "Consultar",
+        "image": "https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&q=80&w=800"
+      }
+    ]
+  },
+  "reviews": {
+    "rating": "4,88",
+    "count": "33 reseñas",
+    "note": "Ejemplos ilustrativos. Las reseñas reales serán importadas de Airbnb.",
+    "items": [
+      {
+        "name": "Marina",
+        "stars": "★★★★★",
+        "date": "feb 2026",
+        "text": "Casa impecable y muy cerca del mar. Bernardo respondió todo al instante. Volveremos la próxima temporada de viento.",
+        "tag": "Ejemplo",
+        "avatar": "https://randomuser.me/api/portraits/women/44.jpg"
+      },
+      {
+        "name": "Lucas",
+        "stars": "★★★★★",
+        "date": "ene 2026",
+        "text": "Ubicación perfecta para el kite, la zona gourmet marcó la diferencia. Lo recomiendo totalmente.",
+        "tag": "Ejemplo",
+        "avatar": "https://randomuser.me/api/portraits/men/46.jpg"
+      },
+      {
+        "name": "Sofía",
+        "stars": "★★★★★",
+        "date": "dic 2025",
+        "text": "Todo hermoso y muy bien ubicado. Comunicación excelente con el anfitrión. Una casa con mucho estilo.",
+        "tag": "Ejemplo",
+        "avatar": "https://randomuser.me/api/portraits/women/68.jpg"
+      }
+    ]
+  },
+  "proof": [
+    "10+ años de curaduría en el litoral de Ceará",
+    "Comunicación valorada con 5 estrellas"
+  ],
+  "host": {
+    "title": "Conoce a tu anfitrión",
+    "name": "Bernardo",
+    "meta": [
+      "★ 4,88",
+      "33 reseñas",
+      "14 años como anfitrión",
+      "PT · EN · ES"
+    ],
+    "bio": "Nacido en Reino Unido, criado en Brasil. Emprendedor apasionado por las personas, la naturaleza y el kitesurf. Junto a la coanfitriona Gabriela, cuida cada detalle de tu estadía.",
+    "badge": "Responde en menos de 1 hora"
+  },
+  "location": {
+    "title": "Dónde estarás",
+    "note": "Preá, Cruz · Ceará. Dentro del condominio Villa Conduru, a pasos del mar y frente al KiteLodge y al GKC. Uno de los spots de kitesurf más consistentes del mundo."
+  },
+  "lead": {
+    "title": "Entérate cuando abra la temporada de viento",
+    "text": "Deja tu correo y sé el primero en saber cuándo abren las fechas de kite.",
+    "placeholder": "tu@email.com",
+    "cta": "Quiero que me avisen",
+    "toast": "Ya estás en la lista de espera"
+  },
+  "booking": {
+    "checkRates": "Consultar precios",
+    "illustrative": "precio ilustrativo",
+    "checkin": "Check-in",
+    "checkout": "Checkout",
+    "guests": "Huéspedes",
+    "cta": "Reservar por WhatsApp",
+    "cta2": "Solicitar reserva",
+    "cta2Toast": "El pago directo llega en la Fase 2",
+    "note": "Confirmación directa con el anfitrión. Sin comisiones de plataforma.",
+    "trust": "Reserva directa y segura por el WhatsApp oficial.",
+    "nights": "noches",
+    "night": "noche",
+    "estimate": "estimación · precio ilustrativo",
+    "toDefine": "a definir"
+  },
+  "footer": {
+    "about": "Curaduría de inmuebles de lujo y hospedaje exclusivo en el litoral de Ceará. Preá, Tatajuba y Bitupitá.",
+    "navTitle": "Explorar",
+    "contactTitle": "Contacto",
+    "phone": "+55 (85) 9 8557-2807",
+    "email": "info@terraventos.com.br",
+    "city": "Fortaleza · CE",
+    "project": "Un proyecto Terra Ventos",
+    "copyright": "© 2026 Terra Ventos"
+  },
+  "blog": {
+    "breadcrumb": "Blog",
+    "heroTitle": "Blog del Preá",
+    "heroSubtitle": "Guías, consejos e historias sobre el Preá, el kitesurf y la vida en el litoral oeste de Ceará.",
+    "readAlso": "Lee también",
+    "ctaTitle": "Casa Terra Ventos",
+    "ctaText": "Tu base en el corazón del Preá.",
+    "ctaButton": "Ver la casa"
+  },
+  "faq": {
+    "breadcrumb": "Preguntas frecuentes",
+    "title": "Preguntas frecuentes",
+    "subtitle": "Todo lo que necesitas saber antes de reservar.",
+    "cta": "Ver la casa y reservar"
+  },
+  "pillar": {
+    "houseCtaTitle": "Casa Terra Ventos",
+    "houseCtaText": "3 suites, a pasos del mar, en el corazón del Preá.",
+    "houseCtaButton": "Ver la casa",
+    "relatedTitle": "Sigue explorando"
+  },
+  "breadcrumbHome": "La casa"
+}
