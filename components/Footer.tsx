@@ -5,14 +5,14 @@ import { genericWhatsappUrl } from "@/lib/whatsapp";
 
 export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
-    <footer className="mt-10 border-t border-line px-8 py-10 pt-[60px] pb-10 max-[640px]:px-5">
+    <footer className="mt-10 border-t border-line px-8 py-10 pt-[60px] pb-10 max-[640px]:px-5 text-center">
       <div className="mx-auto max-w-[1180px]">
         <div className="mb-10 grid grid-cols-[1.6fr_1fr_1fr] gap-10 max-[980px]:grid-cols-2 max-[640px]:grid-cols-1">
           <div>
-            <div className="mb-3.5">
+            <div className="mb-3.5 flex justify-center">
               <Logo locale={locale} />
             </div>
-            <p className="max-w-[36ch] text-[0.94rem] text-ink-soft">{dict.footer.about}</p>
+            <p className="mx-auto max-w-[36ch] text-[0.94rem] text-ink-soft">{dict.footer.about}</p>
           </div>
 
           <div>
@@ -47,7 +47,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           </div>
         </div>
 
-        <div className="flex flex-wrap justify-between gap-3 border-t border-line pt-6 text-[0.82rem] font-medium text-ink-soft">
+        <div className="flex flex-col items-center justify-center gap-3 border-t border-line pt-6 text-[0.82rem] font-medium text-ink-soft sm:flex-row sm:justify-between">
           <span>{dict.footer.project}</span>
           <span>{dict.footer.copyright}</span>
         </div>
