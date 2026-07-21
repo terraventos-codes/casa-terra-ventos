@@ -6,12 +6,22 @@ import { showToast } from "@/lib/toast";
 import { cn, pillClasses } from "@/lib/ui";
 import { WhatsappIcon } from "@/components/WhatsappIcon";
 import type { Locale, Dictionary } from "@/lib/i18n";
+import type { BlockedRange } from "@/lib/airbnbCalendar";
 
-const BLOCKED_DAYS = [8, 9, 10, 21, 22];
-const NIGHTLY_RATE = 890;
+const BASE_RATE = 800;
+const EXTRA_GUEST_RATE = 100;
 
 function sameDay(a: Date, b: Date) {
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
+
+function parseIsoDate(value: string) {
+  const [y, m, d] = value.split("-").map(Number);
+  return new Date(y, m - 1, d);
+}
+
+function isDateBlocked(date: Date, ranges: BlockedRange[]) {
+  return ranges.some(({ start, end }) => date >= parseIsoDate(start) && date < parseIsoDate(end));
 }
 
 function fmt(date: Date | null) {
@@ -19,7 +29,15 @@ function fmt(date: Date | null) {
   return `${String(date.getDate()).padStart(2, "0")}/${String(date.getMonth() + 1).padStart(2, "0")}/${date.getFullYear()}`;
 }
 
-export function BookingCard({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+export function BookingCard({
+  locale,
+  dict,
+  blockedRanges = [],
+}: {
+  locale: Locale;
+  dict: Dictionary;
+  blockedRanges?: BlockedRange[];
+}) {
   const { booking } = dict;
   const today = useMemo(() => new Date(), []);
   const [guests, setGuests] = useState(6);
@@ -46,15 +64,14 @@ export function BookingCard({ locale, dict }: { locale: Locale; dict: Dictionary
     const month = calDate.getMonth();
     const firstWeekday = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
-    const isCurrentMonth = year === today.getFullYear() && month === today.getMonth();
-    const blocked = new Set(isCurrentMonth ? BLOCKED_DAYS : []);
     const list: Array<{ date: Date; blocked: boolean } | null> = [];
     for (let i = 0; i < firstWeekday; i++) list.push(null);
     for (let d = 1; d <= daysInMonth; d++) {
-      list.push({ date: new Date(year, month, d), blocked: blocked.has(d) });
+      const date = new Date(year, month, d);
+      list.push({ date, blocked: isDateBlocked(date, blockedRanges) });
     }
     return list;
-  }, [calDate, today]);
+  }, [calDate, blockedRanges]);
 
   function pick(date: Date) {
     if (!checkin || checkout) {
@@ -68,7 +85,8 @@ export function BookingCard({ locale, dict }: { locale: Locale; dict: Dictionary
   }
 
   const nights = checkin && checkout ? Math.round((checkout.getTime() - checkin.getTime()) / 86400000) : 0;
-  const total = nights * NIGHTLY_RATE;
+  const nightlyRate = BASE_RATE + (guests - 1) * EXTRA_GUEST_RATE;
+  const total = nights * nightlyRate;
 
   function handleWhatsapp() {
     const url = buildWhatsappUrl(locale, { checkin: fmt(checkin), checkout: fmt(checkout), guests });

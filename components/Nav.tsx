@@ -33,7 +33,7 @@ export function Nav({ locale, dict }: { locale: Locale; dict: Dictionary }) {
 
   return (
     <nav className="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-[18px] px-8 py-[14px] max-[640px]:px-5">
+      <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-[18px] px-8 py-[14px] max-[640px]:gap-2 max-[640px]:px-3 max-[400px]:gap-1 max-[400px]:px-2">
         <Logo locale={locale} />
 
         <div className="flex gap-6 text-[0.92rem] font-semibold text-ink-soft max-[640px]:hidden">
@@ -51,14 +51,14 @@ export function Nav({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           ))}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 max-[640px]:gap-2 max-[400px]:gap-1">
           <div className="flex rounded-full border border-line-2 bg-white p-[3px]">
             {locales.map((l) => (
               <Link
                 key={l}
                 href={localizedPath(l)}
                 className={cn(
-                  "rounded-full px-[9px] py-[6px] text-[0.74rem] font-bold transition-colors",
+                  "rounded-full px-[9px] py-[6px] text-[0.74rem] font-bold transition-colors max-[640px]:px-2 max-[640px]:py-1 max-[640px]:text-[0.65rem] max-[400px]:px-1.5 max-[400px]:text-[0.6rem]",
                   l === locale ? "bg-sand text-white" : "text-ink-soft hover:text-ink"
                 )}
               >

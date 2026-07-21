@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { isLocale, getDictionary, locales, type Locale } from "@/lib/i18n";
+import { getBlockedRanges } from "@/lib/airbnbCalendar";
 import { ListingHeader } from "@/components/listing/ListingHeader";
 import { Gallery } from "@/components/listing/Gallery";
 import { Summary } from "@/components/listing/Summary";
@@ -42,7 +43,7 @@ export default async function ListingPage({
   const { locale: rawLocale } = await params;
   if (!isLocale(rawLocale)) return null;
   const locale: Locale = rawLocale;
-  const dict = await getDictionary(locale);
+  const [dict, blockedRanges] = await Promise.all([getDictionary(locale), getBlockedRanges()]);
 
   return (
     <div className="mx-auto max-w-[1180px] px-8 max-[640px]:px-5">
@@ -58,7 +59,7 @@ export default async function ListingPage({
           <FadeIn><Divider /></FadeIn>
           <FadeIn delay={100}><Amenities dict={dict} /></FadeIn>
         </div>
-        <FadeIn delay={200}><BookingCard locale={locale} dict={dict} /></FadeIn>
+        <FadeIn delay={200}><BookingCard locale={locale} dict={dict} blockedRanges={blockedRanges} /></FadeIn>
       </div>
 
       <FadeIn><Divider /></FadeIn>
