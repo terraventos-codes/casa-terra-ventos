@@ -6,6 +6,7 @@ import { Gallery } from "@/components/listing/Gallery";
 import { Summary } from "@/components/listing/Summary";
 import { Highlights } from "@/components/listing/Highlights";
 import { Amenities } from "@/components/listing/Amenities";
+import { VimeoVideo } from "@/components/listing/VimeoVideo";
 import { BookingCard } from "@/components/listing/BookingCard";
 import { Experiences } from "@/components/listing/Experiences";
 import { Reviews } from "@/components/listing/Reviews";
@@ -61,6 +62,10 @@ export default async function ListingPage({
         </div>
         <FadeIn delay={200}><BookingCard locale={locale} dict={dict} blockedRanges={blockedRanges} /></FadeIn>
       </div>
+
+      <FadeIn delay={150}>
+        <VimeoVideo videoId="1212523332" className="my-6 aspect-[16/9] max-h-[520px]" />
+      </FadeIn>
 
       <FadeIn><Divider /></FadeIn>
       <FadeIn delay={100}><Experiences dict={dict} /></FadeIn>
