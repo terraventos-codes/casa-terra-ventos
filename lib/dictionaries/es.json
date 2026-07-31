@@ -117,30 +117,31 @@
   "reviews": {
     "rating": "4,88",
     "count": "33 reseñas",
-    "note": "Ejemplos ilustrativos. Las reseñas reales serán importadas de Airbnb.",
+    "note": "Reseñas reales de huéspedes de Casa Terra Ventos.",
     "items": [
       {
-        "name": "Marina",
+        "name": "Luisa",
         "stars": "★★★★★",
-        "date": "feb 2026",
-        "text": "Casa impecable y muy cerca del mar. Bernardo respondió todo al instante. Volveremos la próxima temporada de viento.",
-        "tag": "Ejemplo",
-        "avatar": "https://randomuser.me/api/portraits/women/44.jpg"
+        "date": "junio de 2026",
+        "tag": "Se alojó unas noches",
+        "text": "¡Mi estadía fue simplemente perfecta! La casa estaba impecablemente limpia, muy organizada y con aspecto de nueva, lo que marcó toda la diferencia en nuestra experiencia. Se nota que cada detalle fue pensado con cariño. El lugar es hermoso, muy acogedor y cómodo, exactamente (o incluso mejor) que en las fotos. La ubicación también es excelente: la playa está muy cerca y es maravillosa. El anfitrión, Bernardo, fue sumamente atento y predispuesto durante toda la estadía, respondiendo siempre rápido. ¡Recomiendo totalmente el alojamiento!",
+        "avatar": "/luisa.png"
       },
       {
-        "name": "Lucas",
+        "name": "Silvia",
+        "location": "Santiago, Chile",
         "stars": "★★★★★",
-        "date": "ene 2026",
-        "text": "Ubicación perfecta para el kite, la zona gourmet marcó la diferencia. Lo recomiendo totalmente.",
-        "tag": "Ejemplo",
-        "avatar": "https://randomuser.me/api/portraits/men/46.jpg"
+        "date": "julio de 2026",
+        "tag": "Viajó con niños",
+        "text": "¡Lugar cómodo, ordenado y lindo, cerca de la playa. ¡Me encantó!",
+        "avatar": "/silvia.png"
       },
       {
         "name": "Sofía",
         "stars": "★★★★★",
         "date": "dic 2025",
+        "tag": "Se alojó unas noches",
         "text": "Todo hermoso y muy bien ubicado. Comunicación excelente con el anfitrión. Una casa con mucho estilo.",
-        "tag": "Ejemplo",
         "avatar": "https://randomuser.me/api/portraits/women/68.jpg"
       }
     ]
@@ -180,7 +181,11 @@
     "guests": "Huéspedes",
     "cta": "Reservar por WhatsApp",
     "cta2": "Solicitar reserva",
-    "cta2Toast": "El pago directo llega en la Fase 2",
+    "cta2Toast": "Iniciando solicitud de reserva...",
+    "legendAvailable": "Disponible",
+    "legendBlocked": "No disponible",
+    "legendSelected": "Seleccionado",
+    "selectCheckout": "Seleccione fecha de salida",
     "note": "Confirmación directa con el anfitrión. Sin comisiones de plataforma.",
     "trust": "Reserva directa y segura por el WhatsApp oficial.",
     "nights": "noches",

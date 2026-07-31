@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { buildWhatsappUrl } from "@/lib/whatsapp";
-import { showToast } from "@/lib/toast";
 import { cn, pillClasses } from "@/lib/ui";
 import { WhatsappIcon } from "@/components/WhatsappIcon";
 import type { Locale, Dictionary } from "@/lib/i18n";
@@ -21,7 +20,15 @@ function parseIsoDate(value: string) {
 }
 
 function isDateBlocked(date: Date, ranges: BlockedRange[]) {
-  return ranges.some(({ start, end }) => date >= parseIsoDate(start) && date < parseIsoDate(end));
+  const startOfDay = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const today = new Date();
+  const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+  if (startOfDay < startOfToday) {
+    return true;
+  }
+
+  return ranges.some(({ start, end }) => startOfDay >= parseIsoDate(start) && startOfDay < parseIsoDate(end));
 }
 
 function fmt(date: Date | null) {
@@ -74,13 +81,32 @@ export function BookingCard({
   }, [calDate, blockedRanges]);
 
   function pick(date: Date) {
+    if (isDateBlocked(date, blockedRanges)) return;
+
     if (!checkin || checkout) {
       setCheckin(date);
       setCheckout(null);
     } else if (date > checkin) {
-      setCheckout(date);
+      let hasBlockedInBetween = false;
+      const curr = new Date(checkin);
+      curr.setDate(curr.getDate() + 1);
+      while (curr < date) {
+        if (isDateBlocked(curr, blockedRanges)) {
+          hasBlockedInBetween = true;
+          break;
+        }
+        curr.setDate(curr.getDate() + 1);
+      }
+
+      if (hasBlockedInBetween) {
+        setCheckin(date);
+        setCheckout(null);
+      } else {
+        setCheckout(date);
+      }
     } else {
       setCheckin(date);
+      setCheckout(null);
     }
   }
 
@@ -116,7 +142,7 @@ export function BookingCard({
                 type="button"
                 aria-label="Previous month"
                 onClick={() => setCalDate(new Date(calDate.getFullYear(), calDate.getMonth() - 1, 1))}
-                className="flex h-7 w-7 items-center justify-center rounded-full border border-line-2 bg-white text-[0.9rem] text-ink"
+                className="flex h-7 w-7 items-center justify-center rounded-full border border-line-2 bg-white text-[0.9rem] text-ink hover:bg-sand-soft transition-colors"
               >
                 ‹
               </button>
@@ -124,7 +150,7 @@ export function BookingCard({
                 type="button"
                 aria-label="Next month"
                 onClick={() => setCalDate(new Date(calDate.getFullYear(), calDate.getMonth() + 1, 1))}
-                className="flex h-7 w-7 items-center justify-center rounded-full border border-line-2 bg-white text-[0.9rem] text-ink"
+                className="flex h-7 w-7 items-center justify-center rounded-full border border-line-2 bg-white text-[0.9rem] text-ink hover:bg-sand-soft transition-colors"
               >
                 ›
               </button>
@@ -147,12 +173,12 @@ export function BookingCard({
                   disabled={cell.blocked}
                   onClick={() => pick(cell.date)}
                   className={cn(
-                    "grid aspect-square place-items-center rounded-lg text-[0.8rem]",
+                    "grid aspect-square place-items-center rounded-lg text-[0.8rem] transition-colors relative",
                     cell.blocked
-                      ? "cursor-not-allowed text-line-2 line-through"
-                      : "cursor-pointer hover:bg-sand-soft",
-                    isEdge && "bg-ink text-white hover:bg-ink",
-                    inRange && "bg-sand-soft"
+                      ? "bg-[#f5f2ed] text-[#b8b2a6] line-through cursor-not-allowed opacity-75"
+                      : "cursor-pointer font-medium text-ink hover:bg-sand-soft hover:font-bold",
+                    isEdge && "bg-ink text-white font-bold hover:bg-ink",
+                    inRange && "bg-sand-soft text-ink font-semibold"
                   )}
                 >
                   {cell.date.getDate()}
@@ -160,7 +186,28 @@ export function BookingCard({
               );
             })}
           </div>
+
+          <div className="mt-3 flex items-center justify-around border-t border-line-2/60 pt-2.5 text-[0.72rem] text-ink-soft font-medium">
+            <div className="flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-sand border border-sand-dark/20" />
+              <span>{(booking as Record<string, string>).legendAvailable ?? "Disponível"}</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-sm bg-[#f5f2ed] border border-line-2 text-[#b8b2a6] text-[8px] flex items-center justify-center font-bold">✕</span>
+              <span>{(booking as Record<string, string>).legendBlocked ?? "Indisponível"}</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-ink" />
+              <span>{(booking as Record<string, string>).legendSelected ?? "Selecionado"}</span>
+            </div>
+          </div>
         </div>
+
+        {checkin && !checkout && (
+          <div className="mt-2.5 text-center text-[0.78rem] font-semibold text-[#8a6d2f] bg-sand-soft/60 rounded-lg py-1.5 px-2">
+            Check-in: {fmt(checkin)} · {(booking as Record<string, string>).selectCheckout ?? "Selecione a data de saída"}
+          </div>
+        )}
 
         <div className="mt-3 flex items-center justify-between rounded-xl border-[1.5px] border-line-2 px-3.5 py-2.5">
           <label className="text-[0.68rem] font-extrabold tracking-[0.1em] uppercase">
@@ -211,13 +258,6 @@ export function BookingCard({
         >
           <WhatsappIcon />
           {booking.cta}
-        </button>
-        <button
-          type="button"
-          onClick={() => showToast(booking.cta2Toast)}
-          className={pillClasses({ variant: "line", className: "mt-2 w-full justify-center" })}
-        >
-          {booking.cta2}
         </button>
         <p className="mt-3 text-center text-[0.8rem] text-ink-soft">{booking.note}</p>
       </div>

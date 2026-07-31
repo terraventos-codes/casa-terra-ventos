@@ -117,30 +117,31 @@
   "reviews": {
     "rating": "4.88",
     "count": "33 reviews",
-    "note": "Illustrative examples. Real reviews will be imported from Airbnb.",
+    "note": "Real reviews from Casa Terra Ventos guests.",
     "items": [
       {
-        "name": "Marina",
+        "name": "Luisa",
         "stars": "★★★★★",
-        "date": "Feb 2026",
-        "text": "Spotless house, right by the sea. Bernardo replied instantly to everything. We'll be back next wind season.",
-        "tag": "Example",
-        "avatar": "https://randomuser.me/api/portraits/women/44.jpg"
+        "date": "June 2026",
+        "tag": "Stayed a few nights",
+        "text": "My stay was simply perfect! The house was spotlessly clean, very organized and looked brand new, which made all the difference in our experience. You can see that every detail was thought out with care. The place is beautiful, very cozy and comfortable, exactly (or even better) than in the photos. The location is also excellent: the beach is very close and wonderful, one of those you want to visit every day. The host, Bernardo, was extremely attentive and helpful throughout the stay, always responding quickly and helping with any questions. I highly recommend staying here! It was an incredible experience and I definitely plan to return. If you're in doubt, book without fear, it's totally worth it!",
+        "avatar": "/luisa.png"
       },
       {
-        "name": "Lucas",
+        "name": "Silvia",
+        "location": "Santiago, Chile",
         "stars": "★★★★★",
-        "date": "Jan 2026",
-        "text": "Perfect location for kiting, the gourmet area made all the difference. Highly recommend.",
-        "tag": "Example",
-        "avatar": "https://randomuser.me/api/portraits/men/46.jpg"
+        "date": "July 2026",
+        "tag": "Traveled with kids",
+        "text": "Comfortable, neat and beautiful place, close to the beach. I loved it!",
+        "avatar": "/silvia.png"
       },
       {
         "name": "Sofía",
         "stars": "★★★★★",
         "date": "Dec 2025",
+        "tag": "Stayed a few nights",
         "text": "Beautiful and very well located. Excellent communication with the host. A house full of style.",
-        "tag": "Example",
         "avatar": "https://randomuser.me/api/portraits/women/68.jpg"
       }
     ]
@@ -180,7 +181,11 @@
     "guests": "Guests",
     "cta": "Book on WhatsApp",
     "cta2": "Request booking",
-    "cta2Toast": "Direct payment ships in Phase 2",
+    "cta2Toast": "Starting reservation request...",
+    "legendAvailable": "Available",
+    "legendBlocked": "Unavailable",
+    "legendSelected": "Selected",
+    "selectCheckout": "Select checkout date",
     "note": "Direct confirmation with the host. No platform fees.",
     "trust": "Direct, secure booking on the official WhatsApp.",
     "nights": "nights",

@@ -103,16 +103,4 @@ describe('BookingCard interactive booking flow (primary conversion path)', () =>
     expect(target).toBe('_blank');
     expect(features).toBe('noopener,noreferrer');
   });
-
-  it('the secondary "request booking" button surfaces the toast end-to-end', () => {
-    render(
-      <>
-        <BookingCard locale="pt" dict={mockDict as any} />
-        <Toast />
-      </>
-    );
-
-    fireEvent.click(screen.getByRole('button', { name: mockDict.booking.cta2 }));
-    expect(screen.getByText(mockDict.booking.cta2Toast)).toBeInTheDocument();
-  });
 });

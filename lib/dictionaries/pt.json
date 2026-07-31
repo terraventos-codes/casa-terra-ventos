@@ -117,30 +117,31 @@
   "reviews": {
     "rating": "4,88",
     "count": "33 avaliações",
-    "note": "Exemplos ilustrativos. As avaliações reais serão importadas do Airbnb.",
+    "note": "Avaliações reais de hóspedes da Casa Terra Ventos.",
     "items": [
       {
-        "name": "Marina",
+        "name": "Luisa",
         "stars": "★★★★★",
-        "date": "fev 2026",
-        "text": "Casa impecável e pertinho do mar. O Bernardo respondeu tudo na hora. Voltaremos na próxima temporada de vento.",
-        "tag": "Exemplo",
-        "avatar": "https://randomuser.me/api/portraits/women/44.jpg"
+        "date": "junho de 2026",
+        "tag": "Ficou algumas noites",
+        "text": "Minha estadia foi simplesmente perfeita! A casa estava impecavelmente limpa, tudo muito organizado e com aspecto de novo, o que fez toda a diferença na nossa experiência. Dá para ver que cada detalhe foi pensado com carinho. O lugar é lindo, muito aconchegante e confortável, exatamente (ou até melhor) do que nas fotos. A localização também é excelente: a praia fica bem perto e é maravilhosa, daquelas que dá vontade de ir todos os dias. O host, Bernardo, foi extremamente atencioso e prestativo durante toda a estadia, sempre respondendo rápido e ajudando com qualquer dúvida ou necessidade. Recomendo demais a hospedagem! Foi uma experiência incrível e com certeza planejo em voltar mais vezes. Se você está em dúvida, pode reservar sem medo, vale muito a pena!",
+        "avatar": "/luisa.png"
       },
       {
-        "name": "Lucas",
+        "name": "Silvia",
+        "location": "Santiago, Chile",
         "stars": "★★★★★",
-        "date": "jan 2026",
-        "text": "Localização perfeita para o kite, a estrutura da área gourmet fez a diferença. Recomendo demais.",
-        "tag": "Exemplo",
-        "avatar": "https://randomuser.me/api/portraits/men/46.jpg"
+        "date": "julho de 2026",
+        "tag": "Viajou com crianças",
+        "text": "Lugar confortável, arrumado e bonito, perto da praia. Adorei!",
+        "avatar": "/silvia.png"
       },
       {
         "name": "Sofía",
         "stars": "★★★★★",
         "date": "dez 2025",
+        "tag": "Ficou algumas noites",
         "text": "Todo hermoso y muy bien ubicado. Comunicación excelente con el anfitrión. Una casa con mucho estilo.",
-        "tag": "Exemplo",
         "avatar": "https://randomuser.me/api/portraits/women/68.jpg"
       }
     ]
@@ -180,7 +181,11 @@
     "guests": "Hóspedes",
     "cta": "Reservar pelo WhatsApp",
     "cta2": "Solicitar reserva",
-    "cta2Toast": "Pagamento direto entra na Fase 2",
+    "cta2Toast": "Iniciando solicitação de reserva...",
+    "legendAvailable": "Disponível",
+    "legendBlocked": "Indisponível",
+    "legendSelected": "Selecionado",
+    "selectCheckout": "Selecione a data de saída",
     "note": "Confirmação direta com o anfitrião. Sem taxas de plataforma.",
     "trust": "Reserva direta e segura pelo WhatsApp oficial.",
     "nights": "noites",

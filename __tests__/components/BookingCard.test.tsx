@@ -35,10 +35,4 @@ describe('BookingCard Component', () => {
     const whatsappBtn = screen.getByRole('button', { name: /Reservar pelo WhatsApp/i });
     expect(whatsappBtn).toBeInTheDocument();
   });
-
-  it('renders secondary booking button', () => {
-    render(<BookingCard locale="pt" dict={mockDict as any} />);
-    const secondaryBtn = screen.getByRole('button', { name: /Solicitar reserva/i });
-    expect(secondaryBtn).toBeInTheDocument();
-  });
 });

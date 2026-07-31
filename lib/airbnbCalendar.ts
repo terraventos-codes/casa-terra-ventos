@@ -17,7 +17,15 @@ function toIsoDate(value: string) {
   return `${value.slice(0, 4)}-${value.slice(4, 6)}-${value.slice(6, 8)}`;
 }
 
-function parseIcsDates(ics: string): BlockedRange[] {
+function extractDateValue(line: string): string | null {
+  const colonIndex = line.indexOf(":");
+  if (colonIndex === -1) return null;
+  const raw = line.slice(colonIndex + 1).trim();
+  if (raw.length < 8) return null;
+  return toIsoDate(raw.slice(0, 8));
+}
+
+export function parseIcsDates(ics: string): BlockedRange[] {
   const ranges: BlockedRange[] = [];
   let start: string | null = null;
   let end: string | null = null;
@@ -27,11 +35,9 @@ function parseIcsDates(ics: string): BlockedRange[] {
       start = null;
       end = null;
     } else if (line.startsWith("DTSTART")) {
-      const value = line.split(":")[1]?.trim();
-      if (value) start = toIsoDate(value.slice(0, 8));
+      start = extractDateValue(line);
     } else if (line.startsWith("DTEND")) {
-      const value = line.split(":")[1]?.trim();
-      if (value) end = toIsoDate(value.slice(0, 8));
+      end = extractDateValue(line);
     } else if (line.startsWith("END:VEVENT")) {
       if (start && end) ranges.push({ start, end });
       start = null;
