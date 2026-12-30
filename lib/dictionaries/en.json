@@ -15,13 +15,13 @@
   },
   "listing": {
     "h1": "Casa Terra Ventos",
-    "rating": "4.88",
-    "reviewsCount": "33 reviews",
+    "rating": "5.0",
+    "reviewsCount": "6 reviews",
     "hostTag": "Standout host",
     "location": "Preá, Cruz · Ceará, Brazil",
     "seeAll": "Show all photos",
     "sumTitle": "Entire house in a high-end gated community",
-    "sumFacts": "6 guests · 3 bedrooms · 3 beds · 3 baths · 153 m²",
+    "sumFacts": "6 guests · 3 bedrooms · 4 beds · 3 baths · 153 m²",
     "highlights": [
       {
         "icon": "pet",
@@ -45,6 +45,14 @@
       {
         "icon": "beach",
         "label": "Beach access"
+      },
+      {
+        "icon": "pool",
+        "label": "Condominium pool"
+      },
+      {
+        "icon": "ac",
+        "label": "Air conditioning in all 3 bedrooms"
       },
       {
         "icon": "balcony",
@@ -115,10 +123,38 @@
     ]
   },
   "reviews": {
-    "rating": "4.88",
-    "count": "33 reviews",
+    "rating": "5.0",
+    "count": "6 reviews",
     "note": "Real reviews from Casa Terra Ventos guests.",
     "items": [
+      {
+        "name": "Biyan",
+        "stars": "★★★★★",
+        "date": "November 2026",
+        "tag": "Stayed over a week",
+        "text": "The location is perfect for kitesurfers…"
+      },
+      {
+        "name": "Helisa",
+        "stars": "★★★★★",
+        "date": "September 2026",
+        "tag": "Stayed a few nights",
+        "text": "Our stay was great! We were very well received!"
+      },
+      {
+        "name": "Daniel",
+        "stars": "★★★★★",
+        "date": "August 2026",
+        "tag": "Stayed over a week",
+        "text": "Bernardo and Gabriela are excellent hosts, very responsive and helpful…"
+      },
+      {
+        "name": "Leonora",
+        "stars": "★★★★★",
+        "date": "August 2026",
+        "tag": "Stayed about a week",
+        "text": "Kitchen with high-end tableware, and very good pans and appliances."
+      },
       {
         "name": "Luisa",
         "stars": "★★★★★",
@@ -147,15 +183,14 @@
     ]
   },
   "proof": [
-    "10+ years of curation on the Ceará coast",
     "Communication rated 5 stars"
   ],
   "host": {
     "title": "Meet your host",
     "name": "Bernardo",
     "meta": [
-      "★ 4.88",
-      "33 reviews",
+      "★ 4.89",
+      "38 reviews",
       "14 years hosting",
       "PT · EN · ES"
     ],
@@ -174,8 +209,10 @@
     "toast": "You're on the waiting list"
   },
   "booking": {
-    "checkRates": "Check rates",
-    "illustrative": "illustrative rate",
+    "checkRates": "Select your dates to see the price",
+    "unavailableTitle": "Calendar unavailable right now",
+    "unavailableText": "We couldn't load the dates. Message us on WhatsApp to confirm availability and price.",
+    "unavailableCta": "Check dates on WhatsApp",
     "checkin": "Check-in",
     "checkout": "Checkout",
     "guests": "Guests",
@@ -194,11 +231,11 @@
     "toDefine": "to define"
   },
   "footer": {
-    "about": "Curation of luxury real estate and exclusive stays on the Ceará coast. Preá, Tatajuba and Bitupitá.",
+    "about": "Luxury real estate agency and exclusive stays on the Ceará coast. Preá, Tatajuba and Bitupitá.",
     "navTitle": "Explore",
     "contactTitle": "Contact",
     "phone": "+55 (85) 9 8557-2807",
-    "email": "info@terraventos.com.br",
+    "email": "info@terraventos.com",
     "city": "Fortaleza · CE",
     "project": "A Terra Ventos project",
     "copyright": "© 2026 Terra Ventos"

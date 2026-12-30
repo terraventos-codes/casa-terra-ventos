@@ -75,8 +75,8 @@ describe('Responsive breakpoint classes are present (fast regression guard)', ()
   it('Reviews: three columns collapse to one below 980px', async () => {
     const dict = await getDictionary('pt');
     const { container } = render(<Reviews dict={dict} />);
-    const grid = container.querySelector('.grid.grid-cols-3');
-    expect(grid?.className).toContain('max-[980px]:grid-cols-1');
+    const grid = container.querySelector('.columns-3');
+    expect(grid?.className).toContain('max-[980px]:columns-1');
   });
 
   it('LeadCapture: two-column form collapses to one below 980px and reduces padding below 640px', async () => {

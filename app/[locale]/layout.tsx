@@ -80,8 +80,8 @@ export default async function LocaleLayout({
     geo: { "@type": "GeoCoordinates", latitude: -2.906, longitude: -40.507 },
     aggregateRating: {
       "@type": "AggregateRating",
-      ratingValue: "4.88",
-      reviewCount: "33",
+      ratingValue: "5.0",
+      reviewCount: "6",
     },
     petsAllowed: true,
     numberOfRooms: 3,

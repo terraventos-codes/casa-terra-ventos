@@ -2,6 +2,8 @@ import { render, screen } from '@testing-library/react';
 import ListingPage, { generateMetadata } from '@/app/[locale]/(main)/page';
 import { getDictionary, locales } from '@/lib/i18n';
 
+jest.mock('@/lib/airbnbCalendar', () => ({ getBlockedRanges: jest.fn().mockResolvedValue([]) }));
+
 describe('Home / listing page (app/[locale]/(main)/page.tsx)', () => {
   describe.each(locales)('locale: %s', (locale) => {
     it('renders the listing headline, booking card and location section', async () => {

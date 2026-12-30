@@ -12,15 +12,20 @@ export function Reviews({ dict }: { dict: Dictionary }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-4 max-[980px]:grid-cols-1">
+      <div className="columns-3 gap-4 max-[980px]:columns-1">
         {reviews.items.map((r) => (
-          <div key={r.name} className="rounded-md border border-line bg-card p-5 flex flex-col justify-between">
+          <div key={r.name} className="mb-4 break-inside-avoid rounded-md border border-line bg-card p-5">
             <div>
               <div className="mb-2.5 flex items-center gap-3">
                 {r.avatar ? (
                   <img src={r.avatar} alt={r.name} className="h-10 w-10 flex-none rounded-full object-cover" />
                 ) : (
-                  <div className="h-10 w-10 flex-none rounded-full bg-sand-soft" />
+                  <div
+                    aria-hidden="true"
+                    className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-sand-soft font-bold text-[#8a6d2f]"
+                  >
+                    {r.name.charAt(0)}
+                  </div>
                 )}
                 <div>
                   <div className="text-[0.9rem] font-bold">

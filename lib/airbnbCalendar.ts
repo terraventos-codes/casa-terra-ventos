@@ -48,17 +48,32 @@ export function parseIcsDates(ics: string): BlockedRange[] {
   return ranges;
 }
 
+// How long a good calendar is reused, and how soon to try again after a failure.
+const REVALIDATE_OK = 3600;
+const REVALIDATE_AFTER_FAILURE = 300;
+const TIMEOUT_MS = 8000;
+
+async function fetchRanges(url: string, revalidate: number): Promise<BlockedRange[] | null> {
+  try {
+    const res = await fetch(url, { next: { revalidate }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+    if (!res.ok) return null;
+    const body = await res.text();
+    // An error page served with status 200 must not be read as "no reservations".
+    if (!body.includes("BEGIN:VCALENDAR") || !body.includes("END:VCALENDAR")) return null;
+    return parseIcsDates(body);
+  } catch {
+    return null;
+  }
+}
+
 // Fetches the Airbnb iCal feed and returns the blocked (reserved) date ranges.
 // `end` follows iCal convention: it's the checkout day, i.e. exclusive.
-export async function getBlockedRanges(): Promise<BlockedRange[]> {
+// Returns null when the calendar can't be read, so the page can say so instead
+// of showing every date as available. The second attempt also makes the page
+// regenerate sooner (5 minutes instead of 1 hour) while Airbnb is failing.
+export async function getBlockedRanges(): Promise<BlockedRange[] | null> {
   const url = process.env.AIRBNB_ICAL_URL;
-  if (!url) return [];
+  if (!url) return null;
 
-  try {
-    const res = await fetch(url, { next: { revalidate: 3600 } });
-    if (!res.ok) return [];
-    return parseIcsDates(await res.text());
-  } catch {
-    return [];
-  }
+  return (await fetchRanges(url, REVALIDATE_OK)) ?? (await fetchRanges(url, REVALIDATE_AFTER_FAILURE));
 }
