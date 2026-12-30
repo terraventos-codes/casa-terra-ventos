@@ -6,7 +6,6 @@ import { buildWhatsappUrl } from '@/lib/whatsapp';
 const mockDict = {
   booking: {
     checkRates: 'Verificar tarifas',
-    illustrative: 'Valores ilustrativos',
     checkin: 'Check-in',
     checkout: 'Check-out',
     guests: 'Hóspedes',

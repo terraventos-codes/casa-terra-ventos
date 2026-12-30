@@ -1,1 +1,1 @@
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://casaterraventos.com.br";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://casa.terraventos.com";

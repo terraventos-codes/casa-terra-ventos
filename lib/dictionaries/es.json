@@ -15,13 +15,13 @@
   },
   "listing": {
     "h1": "Casa Terra Ventos",
-    "rating": "4,88",
-    "reviewsCount": "33 reseñas",
+    "rating": "5,0",
+    "reviewsCount": "6 reseñas",
     "hostTag": "Anfitrión destacado",
     "location": "Preá, Cruz · Ceará, Brasil",
     "seeAll": "Mostrar todas las fotos",
     "sumTitle": "Casa entera en condominio de alto nivel",
-    "sumFacts": "6 huéspedes · 3 habitaciones · 3 camas · 3 baños · 153 m²",
+    "sumFacts": "6 huéspedes · 3 habitaciones · 4 camas · 3 baños · 153 m²",
     "highlights": [
       {
         "icon": "pet",
@@ -45,6 +45,14 @@
       {
         "icon": "beach",
         "label": "Acceso a la playa"
+      },
+      {
+        "icon": "pool",
+        "label": "Piscina del condominio"
+      },
+      {
+        "icon": "ac",
+        "label": "Aire acondicionado en las 3 habitaciones"
       },
       {
         "icon": "balcony",
@@ -115,10 +123,38 @@
     ]
   },
   "reviews": {
-    "rating": "4,88",
-    "count": "33 reseñas",
+    "rating": "5,0",
+    "count": "6 reseñas",
     "note": "Reseñas reales de huéspedes de Casa Terra Ventos.",
     "items": [
+      {
+        "name": "Biyan",
+        "stars": "★★★★★",
+        "date": "noviembre de 2026",
+        "tag": "Se alojó más de una semana",
+        "text": "La ubicación es perfecta para quienes practican kitesurf…"
+      },
+      {
+        "name": "Helisa",
+        "stars": "★★★★★",
+        "date": "septiembre de 2026",
+        "tag": "Se alojó unas noches",
+        "text": "¡La estadía fue excelente! ¡Nos recibieron muy bien!"
+      },
+      {
+        "name": "Daniel",
+        "stars": "★★★★★",
+        "date": "agosto de 2026",
+        "tag": "Se alojó más de una semana",
+        "text": "Bernardo y Gabriela son excelentes anfitriones, muy ágiles y serviciales…"
+      },
+      {
+        "name": "Leonora",
+        "stars": "★★★★★",
+        "date": "agosto de 2026",
+        "tag": "Se alojó cerca de una semana",
+        "text": "Cocina con vajilla de alta gama, ollas y electrodomésticos muy buenos."
+      },
       {
         "name": "Luisa",
         "stars": "★★★★★",
@@ -147,15 +183,14 @@
     ]
   },
   "proof": [
-    "10+ años de curaduría en el litoral de Ceará",
     "Comunicación valorada con 5 estrellas"
   ],
   "host": {
     "title": "Conoce a tu anfitrión",
     "name": "Bernardo",
     "meta": [
-      "★ 4,88",
-      "33 reseñas",
+      "★ 4,89",
+      "38 reseñas",
       "14 años como anfitrión",
       "PT · EN · ES"
     ],
@@ -174,8 +209,10 @@
     "toast": "Ya estás en la lista de espera"
   },
   "booking": {
-    "checkRates": "Consultar precios",
-    "illustrative": "precio ilustrativo",
+    "checkRates": "Selecciona las fechas para ver el precio",
+    "unavailableTitle": "Calendario no disponible en este momento",
+    "unavailableText": "No pudimos cargar las fechas. Escríbenos por WhatsApp para confirmar la disponibilidad y el precio.",
+    "unavailableCta": "Consultar fechas por WhatsApp",
     "checkin": "Check-in",
     "checkout": "Checkout",
     "guests": "Huéspedes",
@@ -194,11 +231,11 @@
     "toDefine": "a definir"
   },
   "footer": {
-    "about": "Curaduría de inmuebles de lujo y hospedaje exclusivo en el litoral de Ceará. Preá, Tatajuba y Bitupitá.",
+    "about": "Inmobiliaria de inmuebles de lujo y hospedaje exclusivo en el litoral de Ceará. Preá, Tatajuba y Bitupitá.",
     "navTitle": "Explorar",
     "contactTitle": "Contacto",
     "phone": "+55 (85) 9 8557-2807",
-    "email": "info@terraventos.com.br",
+    "email": "info@terraventos.com",
     "city": "Fortaleza · CE",
     "project": "Un proyecto Terra Ventos",
     "copyright": "© 2026 Terra Ventos"

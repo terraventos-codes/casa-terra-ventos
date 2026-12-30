@@ -28,11 +28,51 @@ END:VCALENDAR
     ]);
   });
 
-  it("returns empty array if AIRBNB_ICAL_URL is not set", async () => {
+  it("returns null if AIRBNB_ICAL_URL is not set", async () => {
     const origEnv = process.env.AIRBNB_ICAL_URL;
     delete process.env.AIRBNB_ICAL_URL;
     const ranges = await getBlockedRanges();
-    expect(ranges).toEqual([]);
-    process.env.AIRBNB_ICAL_URL = origEnv;
+    expect(ranges).toBeNull();
+    if (origEnv !== undefined) process.env.AIRBNB_ICAL_URL = origEnv;
+  });
+
+  describe("with a feed configured", () => {
+    const origEnv = process.env.AIRBNB_ICAL_URL;
+    const origFetch = global.fetch;
+    const respond = (ok: boolean, body: string) => ({ ok, text: async () => body }) as Response;
+
+    beforeEach(() => {
+      process.env.AIRBNB_ICAL_URL = "https://example.test/calendar.ics";
+    });
+    afterEach(() => {
+      global.fetch = origFetch;
+      if (origEnv === undefined) delete process.env.AIRBNB_ICAL_URL;
+      else process.env.AIRBNB_ICAL_URL = origEnv;
+    });
+
+    it("returns the ranges when the feed works", async () => {
+      global.fetch = jest.fn().mockResolvedValue(respond(true, mockIcs));
+      expect(await getBlockedRanges()).toHaveLength(2);
+      expect(global.fetch).toHaveBeenCalledTimes(1);
+    });
+
+    it("returns an empty list (not null) for a valid calendar without reservations", async () => {
+      global.fetch = jest.fn().mockResolvedValue(respond(true, "BEGIN:VCALENDAR\nEND:VCALENDAR"));
+      expect(await getBlockedRanges()).toEqual([]);
+    });
+
+    it("recovers when only the first attempt fails", async () => {
+      global.fetch = jest.fn().mockRejectedValueOnce(new Error("network")).mockResolvedValue(respond(true, mockIcs));
+      expect(await getBlockedRanges()).toHaveLength(2);
+    });
+
+    it.each([
+      ["network error", () => Promise.reject(new Error("network"))],
+      ["HTTP error", () => Promise.resolve(respond(false, "nope"))],
+      ["HTML page with status 200", () => Promise.resolve(respond(true, "<html>blocked</html>"))],
+    ])("returns null on %s", async (_name, impl) => {
+      global.fetch = jest.fn().mockImplementation(impl);
+      expect(await getBlockedRanges()).toBeNull();
+    });
   });
 });

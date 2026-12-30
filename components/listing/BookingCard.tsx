@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { buildWhatsappUrl } from "@/lib/whatsapp";
+import { availabilityWhatsappUrl, buildWhatsappUrl } from "@/lib/whatsapp";
 import { cn, pillClasses } from "@/lib/ui";
 import { WhatsappIcon } from "@/components/WhatsappIcon";
 import type { Locale, Dictionary } from "@/lib/i18n";
@@ -39,12 +39,15 @@ function fmt(date: Date | null) {
 export function BookingCard({
   locale,
   dict,
-  blockedRanges = [],
+  blockedRanges: ranges = [],
 }: {
   locale: Locale;
   dict: Dictionary;
-  blockedRanges?: BlockedRange[];
+  /** null = the Airbnb calendar could not be loaded. */
+  blockedRanges?: BlockedRange[] | null;
 }) {
+  const calendarUnavailable = ranges === null;
+  const blockedRanges = useMemo(() => ranges ?? [], [ranges]);
   const { booking } = dict;
   const today = useMemo(() => new Date(), []);
   const [guests, setGuests] = useState(6);
@@ -115,7 +118,9 @@ export function BookingCard({
   const total = nights * nightlyRate;
 
   function handleWhatsapp() {
-    const url = buildWhatsappUrl(locale, { checkin: fmt(checkin), checkout: fmt(checkout), guests });
+    const url = calendarUnavailable
+      ? availabilityWhatsappUrl(locale, guests)
+      : buildWhatsappUrl(locale, { checkin: fmt(checkin), checkout: fmt(checkout), guests });
     window.open(url, "_blank", "noopener,noreferrer");
   }
 
@@ -124,16 +129,18 @@ export function BookingCard({
       <div className="rounded-md border border-line bg-card p-6 shadow-card">
         <div className="mb-4 flex items-baseline justify-between gap-2.5">
           <span className="text-[1.15rem] font-extrabold">
-            {booking.checkRates}
-            <small className="mt-0.5 block text-[0.72rem] font-semibold text-ink-soft">
-              {booking.illustrative}
-            </small>
+            {calendarUnavailable ? booking.unavailableTitle : booking.checkRates}
           </span>
           <span className="text-[0.84rem] font-semibold whitespace-nowrap text-ink-soft">
             <span className="text-sand">★</span> {dict.listing.rating} · {dict.reviews.count}
           </span>
         </div>
 
+        {calendarUnavailable ? (
+          <p role="status" className="rounded-xl bg-sand-soft px-4 py-3.5 text-[0.9rem] leading-relaxed text-ink">
+            {booking.unavailableText}
+          </p>
+        ) : (
         <div className="rounded-xl border-[1.5px] border-line-2 p-3.5">
           <div className="mb-2.5 flex items-center justify-between">
             <b className="text-[0.92rem] capitalize">{monthLabel}</b>
@@ -202,6 +209,7 @@ export function BookingCard({
             </div>
           </div>
         </div>
+        )}
 
         {checkin && !checkout && (
           <div className="mt-2.5 text-center text-[0.78rem] font-semibold text-[#8a6d2f] bg-sand-soft/60 rounded-lg py-1.5 px-2">
@@ -257,7 +265,7 @@ export function BookingCard({
           className={pillClasses({ className: "mt-3.5 w-full justify-center bg-ink text-white" })}
         >
           <WhatsappIcon />
-          {booking.cta}
+          {calendarUnavailable ? booking.unavailableCta : booking.cta}
         </button>
         <p className="mt-3 text-center text-[0.8rem] text-ink-soft">{booking.note}</p>
       </div>

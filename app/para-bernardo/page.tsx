@@ -317,7 +317,7 @@ export default function ParaBernardo() {
 <footer>
   <div className="logo"><svg className="wave" viewBox="0 0 44 12" style={{"marginRight":"0"}}><path d="M2 8c4-8 8 0 12-4s8 8 12 0 8-8 12-4"/></svg></div>
   <div className="logo"><span className="name">terra ventos</span></div>
-  <p className="contact" style={{"marginTop":"12px"}}>Um projeto Terra Ventos · <a href="mailto:info@terraventos.com.br">info@terraventos.com.br</a> · +55 (85) 9 8557-2807</p>
+  <p className="contact" style={{"marginTop":"12px"}}>Um projeto Terra Ventos · <a href="mailto:info@terraventos.com">info@terraventos.com</a> · +55 (85) 9 8557-2807</p>
 </footer>
 
 

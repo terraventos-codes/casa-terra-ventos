@@ -22,6 +22,16 @@ export function buildWhatsappUrl(locale: Locale, booking: Booking) {
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
+const availabilityTemplate: Record<Locale, (guests: number) => string> = {
+  pt: (g) => `Olá, gostaria de consultar as datas disponíveis da casa para ${g} hóspede${g > 1 ? "s" : ""}.`,
+  en: (g) => `Hello, I would like to check the available dates for the house for ${g} guest${g > 1 ? "s" : ""}.`,
+  es: (g) => `Hola, me gustaría consultar las fechas disponibles de la casa para ${g} huésped${g > 1 ? "es" : ""}.`,
+};
+
+export function availabilityWhatsappUrl(locale: Locale, guests: number) {
+  return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(availabilityTemplate[locale](guests))}`;
+}
+
 export function genericWhatsappUrl(locale: Locale) {
   return buildWhatsappUrl(locale, { guests: 6 });
 }
